@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유스 수련회 매뉴얼</title>
+<meta name="description" content="2026 유스 겨울 수련회(12/27–12/30) 식단, 장보기 Sign-up, 준비물, To-do">
+<style>
+:root {
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f0ede6; --text: #1f2328; --muted: #5f6670;
+  --border: #dcd7cc; --accent: #2f6f4f; --accent-soft: #e2efe7; --warn: #9a5b00; --warn-soft: #fbefd9;
+  --danger: #a33a3a; --danger-soft: #f8e3e3; --info: #2d5b8a; --info-soft: #e2ecf6;
+  --radius: 12px; --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e8e6e1; --muted: #a3a8ae;
+    --border: #353a40; --accent: #7cc39b; --accent-soft: #1f3529; --warn: #e8b766; --warn-soft: #3a2f1c;
+    --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e8e6e1; --muted: #a3a8ae;
+  --border: #353a40; --accent: #7cc39b; --accent-soft: #1f3529; --warn: #e8b766; --warn-soft: #3a2f1c;
+  --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { padding: 20px 0 8px; }
+h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--muted);
+}
+.chip.ok { color: var(--accent); border-color: var(--accent); }
+.chip.err { color: var(--danger); border-color: var(--danger); }
+button, .btn {
+  font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; padding: 6px 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+button:hover { background: var(--surface-2); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button.primary:hover { filter: brightness(1.05); }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 8px; }
+button.ghost:hover { color: var(--text); background: var(--surface-2); }
+button.danger { color: var(--danger); border-color: var(--danger); }
+nav {
+  position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border);
+  margin-top: 8px;
+}
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+  padding: 10px 12px; color: var(--muted); font-weight: 600;
+}
+.tab:hover { background: none; color: var(--text); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+main { padding: 16px 0 60px; }
+section[hidden] { display: none; }
+h2 { font-size: 17px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
+h2:first-child { margin-top: 4px; }
+h2 .spacer { flex: 1; }
+h3 { font-size: 15px; margin: 18px 0 8px; color: var(--muted); }
+.banner {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius); font-size: 14px;
+  background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn);
+}
+.banner.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px;
+}
+.list { display: grid; gap: 8px; }
+.row { display: flex; gap: 10px; align-items: flex-start; }
+.row .body { flex: 1; min-width: 0; }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.note { font-size: 13px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.note::before { content: "메모 · "; font-weight: 600; }
+.stamp { font-size: 11px; color: var(--muted); margin-top: 6px; opacity: .8; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); white-space: nowrap;
+}
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.info { background: var(--info-soft); color: var(--info); }
+.pill.danger { background: var(--danger-soft); color: var(--danger); }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; }
+.kv dt { color: var(--muted); font-weight: 600; font-size: 14px; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.kv .edit { justify-self: end; }
+.day { margin-bottom: 14px; }
+.day h3 { margin: 0 0 8px; color: var(--text); font-size: 16px; }
+.meal { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+.meal:first-of-type { border-top: 0; padding-top: 0; }
+.meal .label { font-weight: 700; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters select, .filters input { flex: 1 1 150px; }
+select, input[type="text"], input[type="password"], textarea {
+  font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; width: 100%;
+}
+textarea { min-height: 70px; resize: vertical; }
+input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); margin: 1px 0 0; flex: 0 0 auto; }
+.progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
+.progress > div { height: 100%; background: var(--accent); transition: width .3s; }
+.item.done .title { text-decoration: line-through; color: var(--muted); }
+.inline { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.inline select { font-size: 14px; padding: 5px 8px; }
+.inline select.empty { color: var(--warn); border-color: var(--warn); }
+.empty-state { color: var(--muted); padding: 20px; text-align: center; }
+dialog {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0; width: min(560px, calc(100vw - 24px));
+  background: var(--surface); color: var(--text);
+}
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog form { padding: 16px; display: grid; gap: 12px; }
+dialog h2 { margin: 0; }
+dialog label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--text); }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.actions .left { margin-right: auto; }
+.log li { margin-bottom: 4px; }
+.log { padding-left: 18px; margin: 0; font-size: 13px; color: var(--muted); }
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg);
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 520px) {
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dd { margin-bottom: 8px; }
+  .meal { grid-template-columns: 1fr auto; }
+  .meal .label { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2026 유스 겨울 수련회 매뉴얼</h1>
+    <div class="sub">12/27(주일) – 12/30(수) · Green Pasture · 44명 · 끼니당 50인분</div>
+    <div class="toolbar">
+      <span id="sync" class="chip">불러오는 중…</span>
+      <button id="refresh" type="button">새로고침</button>
+      <button id="who" type="button" class="ghost"></button>
+    </div>
+    <div id="banner"></div>
+  </header>
+  <nav>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="overview">개요</button>
+      <button class="tab" role="tab" data-tab="menu">식단</button>
+      <button class="tab" role="tab" data-tab="shopping">장보기·Sign-up</button>
+      <button class="tab" role="tab" data-tab="logistics">준비물·Logistics</button>
+      <button class="tab" role="tab" data-tab="todo">To-do</button>
+    </div>
+  </nav>
+  <main>
+    <section id="tab-overview"></section>
+    <section id="tab-menu" hidden></section>
+    <section id="tab-shopping" hidden></section>
+    <section id="tab-logistics" hidden></section>
+    <section id="tab-todo" hidden></section>
+  </main>
+</div>
+
+<dialog id="editor"><form method="dialog" id="editor-form"></form></dialog>
+<dialog id="asker"><form method="dialog" id="asker-form"></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<datalist id="dl-owners"></datalist>
+<datalist id="dl-sources"></datalist>
+
+<script src="config.js"></script>
+<script src="data/seed.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.MANUAL_CONFIG || {};
+  var API = (CFG.API_URL || "").trim();
+  var OWNERS = CFG.OWNERS || [];
+  var SOURCES = CFG.SOURCES || [];
+  var MEALS = ["아침", "점심", "저녁", "야식"];
+  var GROUP_OPTS = ["기본 아침 (3일)", "점심·저녁", "변경 1 (떡볶이)", "야식·간식", "양념·음료·일회용품·조리도구"];
+
+  var FIELDS = {
+    overview: [["label", "항목"], ["value", "내용", "area"], ["note", "메모", "area"]],
+    menu: [["date", "날짜", "list", ["12/27 (주일)", "12/28 (월)", "12/29 (화)", "12/30 (수)"]], ["meal", "끼니", "list", MEALS],
+           ["menu", "메뉴", "area"], ["owner", "담당", "list", OWNERS], ["status", "상태", "list", ["확정", "미정", "변경 제안"]], ["note", "메모", "area"]],
+    changes: [["proposal", "제안 내용", "area"], ["proposer", "제안자 (날짜)"], ["status", "상태", "list", ["논의 중", "확정", "보류", "취소"]], ["note", "메모", "area"]],
+    shopping: [["item", "품목", "area"], ["group", "분류", "list", GROUP_OPTS], ["meal", "끼니"], ["per_serving", "1인분 기준"],
+               ["quantity", "예상 수량 (50인분)"], ["source", "조달 장소", "list", SOURCES], ["owner", "담당", "list", OWNERS],
+               ["bought", "구매/준비 완료", "check"], ["note", "메모", "area"]],
+    logistics: [["category", "분류", "list", ["준비물", "Logistics", "기타"]], ["item", "항목"], ["detail", "내용", "area"], ["note", "메모", "area"]],
+    todo: [["task", "할 일", "area"], ["owner", "담당", "list", OWNERS.concat(["전체"])], ["due", "기한"], ["done", "완료", "check"], ["note", "메모", "area"]]
+  };
+  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do" };
+
+  var state = { data: null, live: false, tab: "overview", filters: { owner: "", status: "", q: "" } };
+
+  // ---------- storage (per-viewer conveniences only) ----------
+  function lsGet(k) { try { return localStorage.getItem("ygm." + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem("ygm." + k, v); } catch (e) {} }
+
+  // ---------- helpers ----------
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function truthy(v) { return v === true || String(v).toUpperCase() === "TRUE"; }
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function stamp(r) {
+    if (!r.updated_by && !r.updated_at) return "";
+    return '<div class="stamp">' + esc(r.updated_by) + " · " + esc(r.updated_at) + "</div>";
+  }
+  function noteHtml(r) { return r.note ? '<div class="note">' + esc(r.note) + "</div>" : ""; }
+  function editBtn(sheet, id) {
+    return '<button type="button" class="ghost" data-edit="' + sheet + '" data-id="' + esc(id) + '" aria-label="수정">수정</button>';
+  }
+  function addBtn(sheet, preset) {
+    return '<button type="button" data-add="' + sheet + '"' + (preset ? " data-preset='" + esc(JSON.stringify(preset)) + "'" : "") + ">+ 추가</button>";
+  }
+  function dateKey(d) { var m = String(d).match(/(\d+)\s*\/\s*(\d+)/); return m ? (+m[1]) * 100 + (+m[2]) : 9999; }
+  function statusPill(s) {
+    var cls = { "확정": "ok", "완료": "ok", "논의 중": "warn", "미정": "warn", "변경 제안": "info", "보류": "", "취소": "danger" }[s];
+    return s ? '<span class="pill ' + (cls || "") + '">' + esc(s) + "</span>" : "";
+  }
+  function find(sheet, id) {
+    var rows = (state.data && state.data[sheet]) || [];
+    for (var i = 0; i < rows.length; i++) if (rows[i].id === id) return rows[i];
+    return null;
+  }
+
+  // ---------- sync ----------
+  function setSync(text, cls) { var s = $("#sync"); s.textContent = text; s.className = "chip " + (cls || ""); }
+  function setBanner(html, cls) { $("#banner").innerHTML = html ? '<div class="banner ' + (cls || "") + '">' + html + "</div>" : ""; }
+
+  function load(quiet) {
+    if (!API) {
+      state.data = window.SEED_DATA || {};
+      state.live = false;
+      setSync("미리보기", "");
+      setBanner("<b>미리보기 모드</b> · 아직 Google Sheets와 연결되지 않아 수정 내용이 저장되지 않습니다. <code>config.js</code>에 API_URL을 넣어 주세요.");
+      render();
+      return Promise.resolve();
+    }
+    if (!quiet) setSync("불러오는 중…", "");
+    return fetch(API, { method: "GET", cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || "load");
+        state.data = res.data; state.live = true;
+        lsSet("cache", JSON.stringify(res.data));
+        setSync("저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }), "ok");
+        setBanner("");
+        render();
+      })
+      .catch(function () {
+        var cached = lsGet("cache");
+        if (!state.data && cached) { try { state.data = JSON.parse(cached); } catch (e) {} }
+        if (!state.data) state.data = window.SEED_DATA || {};
+        setSync("연결 안 됨", "err");
+        setBanner("Google Sheets에서 데이터를 불러오지 못했습니다. 마지막으로 받은 내용을 보여 줍니다. 잠시 후 새로고침해 주세요.", "err");
+        render();
+      });
+  }
+
+  function post(payload) {
+    payload.editor = lsGet("name") || "";
+    payload.passcode = lsGet("passcode") || "";
+    setSync("저장 중…", "");
+    return fetch(API, { method: "POST", body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok && res.error === "passcode") {
+          return ask("팀 비밀번호", "섬김팀 비밀번호를 입력해 주세요. (한 번 입력하면 이 기기에 기억됩니다)", "", true).then(function (p) {
+            if (p == null) throw new Error("cancel");
+            lsSet("passcode", p);
+            return post(payload);
+          });
+        }
+        if (!res.ok) throw new Error(res.error || "save");
+        state.data = res.data;
+        lsSet("cache", JSON.stringify(res.data));
+        setSync("저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }), "ok");
+        render();
+        return res;
+      });
+  }
+
+  function ensureName() {
+    var n = lsGet("name");
+    if (n) return Promise.resolve(n);
+    return ask("이름", "수정 기록에 남길 이름을 입력해 주세요.", "", false, OWNERS).then(function (v) {
+      if (!v) throw new Error("cancel");
+      lsSet("name", v.trim()); renderWho(); return v;
+    });
+  }
+
+  function save(sheet, row) {
+    if (!state.live) { toast("미리보기 모드에서는 저장되지 않습니다"); return Promise.resolve(); }
+    return ensureName()
+      .then(function () { return post({ action: "upsert", sheet: sheet, row: row }); })
+      .then(function () { toast("저장했습니다"); })
+      .catch(function (e) { if (e.message !== "cancel") { setSync("저장 실패", "err"); toast("저장하지 못했습니다. 다시 시도해 주세요."); load(true); } });
+  }
+  function remove(sheet, id) {
+    if (!state.live) { toast("미리보기 모드에서는 저장되지 않습니다"); return Promise.resolve(); }
+    return ensureName()
+      .then(function () { return post({ action: "delete", sheet: sheet, id: id }); })
+      .then(function () { toast("삭제했습니다"); })
+      .catch(function (e) { if (e.message !== "cancel") { setSync("저장 실패", "err"); toast("삭제하지 못했습니다."); } });
+  }
+
+  // ---------- dialogs ----------
+  function ask(title, text, value, secret, options) {
+    var dlg = $("#asker"), f = $("#asker-form");
+    f.innerHTML = "<h2>" + esc(title) + "</h2><div class=\"meta\">" + esc(text) + "</div>" +
+      '<input name="v" type="' + (secret ? "password" : "text") + '" value="' + esc(value || "") + '"' +
+      (options ? ' list="dl-owners"' : "") + ' autocomplete="off" required>' +
+      '<div class="actions"><button value="cancel" formnovalidate>취소</button><button value="ok" class="primary">확인</button></div>';
+    return new Promise(function (resolve) {
+      dlg.onclose = function () { resolve(dlg.returnValue === "ok" ? f.v.value.trim() : null); };
+      dlg.returnValue = ""; dlg.showModal(); f.v.focus();
+    });
+  }
+
+  function openEditor(sheet, row, isNew) {
+    var dlg = $("#editor"), f = $("#editor-form");
+    var html = "<h2>" + esc(SHEET_NAMES[sheet]) + (isNew ? " 추가" : " 수정") + "</h2>";
+    FIELDS[sheet].forEach(function (fd) {
+      var k = fd[0], label = fd[1], type = fd[2], v = row[k] == null ? "" : row[k];
+      if (type === "check") {
+        html += '<label class="check"><input type="checkbox" name="' + k + '"' + (truthy(v) ? " checked" : "") + "> " + esc(label) + "</label>";
+      } else if (type === "area") {
+        html += "<label>" + esc(label) + '<textarea name="' + k + '">' + esc(v) + "</textarea></label>";
+      } else {
+        var list = type === "list" ? ' list="dl-' + sheet + "-" + k + '"' : "";
+        html += "<label>" + esc(label) + '<input type="text" name="' + k + '" value="' + esc(v) + '"' + list + ' autocomplete="off"></label>';
+        if (type === "list") html += '<datalist id="dl-' + sheet + "-" + k + '">' + fd[3].map(function (o) { return '<option value="' + esc(o) + '">'; }).join("") + "</datalist>";
+      }
+    });
+    if (!isNew && (row.updated_by || row.updated_at)) html += '<div class="stamp">마지막 수정: ' + esc(row.updated_by) + " · " + esc(row.updated_at) + "</div>";
+    html += '<div class="actions">' + (isNew ? "" : '<button value="delete" class="danger left" formnovalidate>삭제</button>') +
+      '<button value="cancel" formnovalidate>취소</button><button value="save" class="primary">저장</button></div>';
+    f.innerHTML = html;
+    dlg.onclose = function () {
+      var act = dlg.returnValue;
+      if (act === "save") {
+        var out = { id: row.id || "" };
+        FIELDS[sheet].forEach(function (fd) {
+          var el = f.elements[fd[0]];
+          out[fd[0]] = fd[2] === "check" ? (el.checked ? "TRUE" : "FALSE") : el.value.trim();
+        });
+        save(sheet, out);
+      } else if (act === "delete") {
+        if (confirm("이 항목을 삭제할까요?")) remove(sheet, row.id);
+      }
+    };
+    dlg.returnValue = "";
+    dlg.showModal();
+  }
+
+  // ---------- renderers ----------
+  function renderOverview() {
+    var d = state.data, html = "<h2>개요<span class=\"spacer\"></span>" + addBtn("overview") + "</h2>";
+    html += '<div class="card"><dl class="kv">';
+    (d.overview || []).forEach(function (r) {
+      html += "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + noteHtml(r) + " " + editBtn("overview", r.id) + "</dd>";
+    });
+    html += "</dl></div>";
+
+    html += "<h2>변경 제안<span class=\"spacer\"></span>" + addBtn("changes") + "</h2><div class=\"list\">";
+    (d.changes || []).forEach(function (r) {
+      html += '<div class="card"><div class="row"><div class="body"><div class="title">' + esc(r.proposal) + "</div>" +
+        '<div class="meta">' + statusPill(r.status) + " " + esc(r.proposer) + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("changes", r.id) + "</div></div>";
+    });
+    if (!(d.changes || []).length) html += '<div class="empty-state">제안이 없습니다.</div>';
+    html += "</div>";
+
+    if (state.live) {
+      html += "<h2>최근 수정 기록</h2><div class=\"card\">";
+      var log = d.log || [];
+      if (!log.length) html += '<div class="meta">아직 수정 기록이 없습니다.</div>';
+      else html += '<ul class="log">' + log.map(function (l) {
+        var act = { add: "추가", edit: "수정", "delete": "삭제" }[l.action] || l.action;
+        return "<li>" + esc(l.time) + " · <b>" + esc(l.editor) + "</b> · " + esc(SHEET_NAMES[l.sheet] || l.sheet) + " " + esc(act) + " · " + esc(l.summary) + "</li>";
+      }).join("") + "</ul>";
+      html += "</div>";
+    }
+    $("#tab-overview").innerHTML = html;
+  }
+
+  function renderMenu() {
+    var rows = (state.data.menu || []).slice();
+    var days = {};
+    rows.forEach(function (r) { (days[r.date] = days[r.date] || []).push(r); });
+    var keys = Object.keys(days).sort(function (a, b) { return dateKey(a) - dateKey(b); });
+    var html = "<h2>식단<span class=\"spacer\"></span>" + addBtn("menu") + "</h2>";
+    keys.forEach(function (k) {
+      var list = days[k].sort(function (a, b) { return MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal); });
+      html += '<div class="card day"><h3>' + esc(k) + "</h3>";
+      list.forEach(function (r) {
+        html += '<div class="meal"><div class="label">' + esc(r.meal) + '</div><div class="body"><div class="title">' + esc(r.menu) + "</div>" +
+          '<div class="meta">' + statusPill(r.status) + (r.owner ? " 담당: " + esc(r.owner) : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("menu", r.id) + "</div>";
+      });
+      html += "</div>";
+    });
+    if (!keys.length) html += '<div class="empty-state">식단이 없습니다.</div>';
+    $("#tab-menu").innerHTML = html;
+  }
+
+  function optionList(opts, current, emptyLabel) {
+    var all = opts.slice();
+    if (current && all.indexOf(current) < 0) all.push(current);
+    return '<option value="">' + esc(emptyLabel) + "</option>" + all.map(function (o) {
+      return '<option value="' + esc(o) + '"' + (o === current ? " selected" : "") + ">" + esc(o) + "</option>";
+    }).join("") + '<option value="__other">직접 입력…</option>';
+  }
+
+  function renderShopping() {
+    var all = state.data.shopping || [], f = state.filters;
+    var done = all.filter(function (r) { return truthy(r.bought); }).length;
+    var unassigned = all.filter(function (r) { return !r.owner; }).length;
+    var owners = OWNERS.slice();
+    all.forEach(function (r) { if (r.owner && owners.indexOf(r.owner) < 0) owners.push(r.owner); });
+
+    var html = "<h2>장보기·Sign-up<span class=\"spacer\"></span>" + addBtn("shopping") + "</h2>";
+    html += '<div class="card" style="margin-bottom:12px"><div class="meta">구매/준비 완료 <b>' + done + "</b> / " + all.length +
+      " · 담당 없음 <b>" + unassigned + '</b></div><div class="progress"><div style="width:' + (all.length ? Math.round(done / all.length * 100) : 0) + '%"></div></div>' +
+      '<div class="meta">수량은 50인분 기준 초안입니다. 매장에서 포장 크기를 보고 조정해 주세요. 담당·조달 장소는 각 항목에서 바로 고를 수 있습니다.</div></div>';
+    html += '<div class="filters">' +
+      '<select id="f-owner"><option value="">담당: 전체</option><option value="__none"' + (f.owner === "__none" ? " selected" : "") + ">담당 없음</option>" +
+      owners.map(function (o) { return '<option value="' + esc(o) + '"' + (f.owner === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" +
+      '<select id="f-status"><option value="">상태: 전체</option><option value="todo"' + (f.status === "todo" ? " selected" : "") + '>미완료</option><option value="done"' + (f.status === "done" ? " selected" : "") + ">완료</option></select>" +
+      '<input id="f-q" type="text" placeholder="품목 검색" value="' + esc(f.q) + '"></div>';
+
+    var rows = all.filter(function (r) {
+      if (f.owner === "__none" && r.owner) return false;
+      if (f.owner && f.owner !== "__none" && r.owner !== f.owner) return false;
+      if (f.status === "todo" && truthy(r.bought)) return false;
+      if (f.status === "done" && !truthy(r.bought)) return false;
+      if (f.q && (r.item + " " + r.meal + " " + r.note).toLowerCase().indexOf(f.q.toLowerCase()) < 0) return false;
+      return true;
+    });
+    var groups = [], byGroup = {};
+    rows.forEach(function (r) { if (!byGroup[r.group]) { byGroup[r.group] = []; groups.push(r.group); } byGroup[r.group].push(r); });
+    groups.forEach(function (g) {
+      html += "<h3>" + esc(g || "기타") + "</h3><div class=\"list\">";
+      byGroup[g].forEach(function (r) {
+        var b = truthy(r.bought);
+        html += '<div class="card item' + (b ? " done" : "") + '"><div class="row">' +
+          '<input type="checkbox" data-toggle="shopping" data-field="bought" data-id="' + esc(r.id) + '"' + (b ? " checked" : "") + ' aria-label="완료">' +
+          '<div class="body"><div class="title">' + esc(r.item) + "</div>" +
+          '<div class="meta">' + (r.meal ? '<span class="pill">' + esc(r.meal) + "</span> " : "") + esc(r.quantity) + (r.per_serving ? " · 1인분 " + esc(r.per_serving) : "") + "</div>" +
+          noteHtml(r) +
+          '<div class="inline">' +
+          '<select data-inline="owner" data-id="' + esc(r.id) + '" class="' + (r.owner ? "" : "empty") + '" aria-label="담당">' + optionList(OWNERS, r.owner, "담당 선택") + "</select>" +
+          '<select data-inline="source" data-id="' + esc(r.id) + '" aria-label="조달 장소">' + optionList(SOURCES, r.source, "조달 장소 선택") + "</select>" +
+          "</div>" + stamp(r) + "</div>" + editBtn("shopping", r.id) + "</div></div>";
+      });
+      html += "</div>";
+    });
+    if (!rows.length) html += '<div class="empty-state">조건에 맞는 품목이 없습니다.</div>';
+    $("#tab-shopping").innerHTML = html;
+  }
+
+  function renderLogistics() {
+    var rows = state.data.logistics || [];
+    var html = "<h2>준비물·Logistics<span class=\"spacer\"></span>" + addBtn("logistics") + "</h2>";
+    var groups = [], by = {};
+    rows.forEach(function (r) { if (!by[r.category]) { by[r.category] = []; groups.push(r.category); } by[r.category].push(r); });
+    groups.forEach(function (g) {
+      html += "<h3>" + esc(g || "기타") + "</h3><div class=\"list\">";
+      by[g].forEach(function (r) {
+        html += '<div class="card"><div class="row"><div class="body"><div class="title">' + esc(r.item) + "</div>" +
+          (r.detail ? "<div>" + esc(r.detail) + "</div>" : "") + noteHtml(r) + stamp(r) + "</div>" + editBtn("logistics", r.id) + "</div></div>";
+      });
+      html += "</div>";
+    });
+    html += '<div class="meta" style="margin-top:14px">준비물 목록과 담당은 <b>장보기·Sign-up</b> 탭의 "양념·음료·일회용품·조리도구"에 있습니다.</div>';
+    $("#tab-logistics").innerHTML = html;
+  }
+
+  function renderTodo() {
+    var rows = state.data.todo || [];
+    var html = "<h2>To-do<span class=\"spacer\"></span>" + addBtn("todo") + "</h2><div class=\"list\">";
+    rows.slice().sort(function (a, b) { return truthy(a.done) - truthy(b.done); }).forEach(function (r) {
+      var d = truthy(r.done);
+      html += '<div class="card item' + (d ? " done" : "") + '"><div class="row">' +
+        '<input type="checkbox" data-toggle="todo" data-field="done" data-id="' + esc(r.id) + '"' + (d ? " checked" : "") + ' aria-label="완료">' +
+        '<div class="body"><div class="title">' + esc(r.task) + "</div>" +
+        '<div class="meta">' + (r.due ? '<span class="pill warn">' + esc(r.due) + "</span> " : "") + (r.owner ? "담당: " + esc(r.owner) : "") + "</div>" +
+        noteHtml(r) + stamp(r) + "</div>" + editBtn("todo", r.id) + "</div></div>";
+    });
+    if (!rows.length) html += '<div class="empty-state">할 일이 없습니다.</div>';
+    html += "</div>";
+    $("#tab-todo").innerHTML = html;
+  }
+
+  function render() {
+    if (!state.data) return;
+    renderOverview(); renderMenu(); renderShopping(); renderLogistics(); renderTodo();
+  }
+  function renderWho() {
+    var n = lsGet("name");
+    $("#who").textContent = n ? "편집자: " + n + " (변경)" : "편집자 이름 설정";
+  }
+
+  function showTab(t) {
+    state.tab = t; lsSet("tab", t);
+    document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t ? "true" : "false"); });
+    document.querySelectorAll("main section").forEach(function (s) { s.hidden = s.id !== "tab-" + t; });
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tab],[data-edit],[data-add]");
+    if (!t) return;
+    if (t.dataset.tab) { showTab(t.dataset.tab); window.scrollTo(0, 0); }
+    else if (t.dataset.edit) { var r = find(t.dataset.edit, t.dataset.id); if (r) openEditor(t.dataset.edit, r, false); }
+    else if (t.dataset.add) {
+      var preset = {}; try { preset = t.dataset.preset ? JSON.parse(t.dataset.preset) : {}; } catch (err) {}
+      openEditor(t.dataset.add, preset, true);
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.dataset.toggle) {
+      var r = find(el.dataset.toggle, el.dataset.id); if (!r) return;
+      var row = Object.assign({}, r); row[el.dataset.field] = el.checked ? "TRUE" : "FALSE";
+      save(el.dataset.toggle, row);
+    } else if (el.dataset.inline) {
+      var s = find("shopping", el.dataset.id); if (!s) return;
+      var v = el.value;
+      var go = function (val) { var row2 = Object.assign({}, s); row2[el.dataset.inline] = val; save("shopping", row2); };
+      if (v === "__other") {
+        ask(el.dataset.inline === "owner" ? "담당" : "조달 장소", "직접 입력해 주세요.", "", false).then(function (x) { if (x) go(x); else render(); });
+      } else go(v);
+    } else if (el.id === "f-owner" || el.id === "f-status") {
+      state.filters[el.id === "f-owner" ? "owner" : "status"] = el.value; lsSet("filters", JSON.stringify(state.filters)); renderShopping();
+    }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "f-q") {
+      state.filters.q = e.target.value;
+      clearTimeout(renderShopping._t);
+      renderShopping._t = setTimeout(function () {
+        var pos = e.target.selectionStart; renderShopping();
+        var q = $("#f-q"); q.focus(); try { q.setSelectionRange(pos, pos); } catch (err) {}
+      }, 250);
+    }
+  });
+  $("#refresh").addEventListener("click", function () { load(); });
+  $("#who").addEventListener("click", function () {
+    ask("이름", "수정 기록에 남길 이름을 입력해 주세요.", lsGet("name") || "", false, OWNERS).then(function (v) { if (v) { lsSet("name", v); renderWho(); } });
+  });
+
+  // ---------- init ----------
+  $("#dl-owners").innerHTML = OWNERS.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("");
+  try { var sf = JSON.parse(lsGet("filters") || "null"); if (sf) state.filters = Object.assign(state.filters, sf, { q: "" }); } catch (e) {}
+  renderWho();
+  showTab(lsGet("tab") || "overview");
+  load();
+  setInterval(function () {
+    var ae = document.activeElement;
+    if (ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return;
+    if (API && document.visibilityState === "visible" && !$("#editor").open && !$("#asker").open) load(true);
+  }, 60000);
+})();
+</script>
+</body>
+</html>

@@ -172,6 +172,7 @@ details.recipe a { color: var(--info); }
       <button class="tab" role="tab" data-tab="shopping">장보기·Sign-up</button>
       <button class="tab" role="tab" data-tab="recipes">레시피</button>
       <button class="tab" role="tab" data-tab="logistics">준비물·Logistics</button>
+      <button class="tab" role="tab" data-tab="sleeping">숙소</button>
       <button class="tab" role="tab" data-tab="todo">To-do</button>
     </div>
   </nav>
@@ -181,6 +182,7 @@ details.recipe a { color: var(--info); }
     <section id="tab-shopping" hidden></section>
     <section id="tab-recipes" hidden></section>
     <section id="tab-logistics" hidden></section>
+    <section id="tab-sleeping" hidden></section>
     <section id="tab-todo" hidden></section>
   </main>
 </div>
@@ -215,9 +217,11 @@ details.recipe a { color: var(--info); }
     recipes: [["dish", "메뉴"], ["meal", "끼니"], ["servings", "분량"], ["time", "조리 시간"], ["ingredients", "재료 (한 줄에 하나, '- '로 시작)", "area"],
               ["steps", "만드는 법 (한 줄에 한 단계, '1. '로 시작)", "area"], ["tips", "팁", "area"], ["source", "출처 링크 (한 줄에 하나)", "area"],
               ["owner", "담당", "list", OWNERS], ["note", "메모", "area"]],
+    sleeping: [["night", "날짜 (밤)", "list", ["12/27 (주일) 밤", "12/28 (월) 밤", "12/29 (화) 밤"]], ["room", "방", "list", ["Boys", "Girls"]],
+               ["people", "담당자 (쉼표로 구분)", "area"], ["role", "역할"], ["status", "상태", "list", ["확정", "논의 중"]], ["note", "메모", "area"]],
     todo: [["task", "할 일", "area"], ["owner", "담당", "list", OWNERS.concat(["전체"])], ["due", "기한"], ["done", "완료", "check"], ["note", "메모", "area"]]
   };
-  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피" };
+  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소" };
 
   var state = { data: null, live: false, tab: "overview", filters: { owner: "", status: "", q: "" } };
 
@@ -549,6 +553,25 @@ details.recipe a { color: var(--info); }
     $("#tab-logistics").innerHTML = html;
   }
 
+  function renderSleeping() {
+    var rows = state.data.sleeping || [];
+    var html = "<h2>숙소 (Sleeping Arrangement)<span class=\"spacer\"></span>" + addBtn("sleeping") + "</h2>";
+    var nights = {}, order = [];
+    rows.forEach(function (r) { if (!nights[r.night]) { nights[r.night] = []; order.push(r.night); } nights[r.night].push(r); });
+    order.sort(function (a, b) { return dateKey(a) - dateKey(b); });
+    order.forEach(function (n) {
+      html += '<div class="card day"><h3>' + esc(n || "날짜 미정") + "</h3>";
+      nights[n].sort(function (a, b) { return String(a.room).localeCompare(String(b.room)); }).forEach(function (r) {
+        html += '<div class="meal"><div class="label">' + esc(r.room) + '</div><div class="body"><div class="title">' + esc(r.people) + "</div>" +
+          '<div class="meta">' + statusPill(r.status) + (r.role ? " " + esc(r.role) : "") + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("sleeping", r.id) + "</div>";
+      });
+      html += "</div>";
+    });
+    if (!rows.length) html += '<div class="empty-state">' + (state.live ? "아직 숙소 배정이 없습니다. Apps Script에서 setup을 다시 실행했는지 확인해 주세요." : "숙소 배정이 없습니다.") + "</div>";
+    else html += '<div class="meta">Girls 방이나 다른 역할은 "+ 추가"로 넣어 주세요.</div>';
+    $("#tab-sleeping").innerHTML = html;
+  }
+
   function renderTodo() {
     var rows = state.data.todo || [];
     var html = "<h2>To-do<span class=\"spacer\"></span>" + addBtn("todo") + "</h2><div class=\"list\">";
@@ -567,7 +590,7 @@ details.recipe a { color: var(--info); }
 
   function render() {
     if (!state.data) return;
-    renderOverview(); renderMenu(); renderShopping(); renderRecipes(); renderLogistics(); renderTodo();
+    renderOverview(); renderMenu(); renderShopping(); renderRecipes(); renderLogistics(); renderSleeping(); renderTodo();
   }
   function renderWho() {
     var n = lsGet("name");

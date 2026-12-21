@@ -1231,5 +1231,40 @@ window.SEED_DATA = {
    "updated_by": "Claude (초안)",
    "updated_at": "2026-12-21"
   }
+ ],
+ "sleeping": [
+  {
+   "id": "sl01",
+   "night": "12/27 (주일) 밤",
+   "room": "Boys",
+   "people": "허규성 집사님, Minhyuk, Jadon",
+   "role": "Boys 방 담당",
+   "status": "논의 중",
+   "note": "문홍석 집사님은 시차 때문에 일단 제외",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-21"
+  },
+  {
+   "id": "sl02",
+   "night": "12/28 (월) 밤",
+   "room": "Boys",
+   "people": "전융 집사님, Jacob",
+   "role": "Boys 방 담당",
+   "status": "논의 중",
+   "note": "문홍석 집사님은 시차 때문에 일단 제외",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-21"
+  },
+  {
+   "id": "sl03",
+   "night": "12/29 (화) 밤",
+   "room": "Boys",
+   "people": "조다슬 집사님, Brian",
+   "role": "Boys 방 담당",
+   "status": "논의 중",
+   "note": "문홍석 집사님은 시차 때문에 일단 제외",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-21"
+  }
  ]
 };

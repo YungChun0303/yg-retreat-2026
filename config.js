@@ -1,7 +1,7 @@
 // 매뉴얼 설정. Apps Script를 배포한 뒤 API_URL에 Web app URL(…/exec)을 붙여 넣으세요.
 // API_URL이 비어 있으면 data/seed.js의 초안을 보여 주는 미리보기 모드로 열립니다.
 window.MANUAL_CONFIG = {
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbyojRGUsrjOyGiJTr_fwc6sd4WmeMl_jk9tx8a25CuJRpDTN2Aha7-BrbZFAS_tl9aH/exec",
   OWNERS: ["전융/문홍석", "한혜림/허규성", "조다슬", "조수안"],
   SOURCES: ["Costco", "Sam's Club", "교회", "Green Pasture", "집"]
 };

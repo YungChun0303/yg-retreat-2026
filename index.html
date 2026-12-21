@@ -130,6 +130,15 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
 .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .actions .left { margin-right: auto; }
 .log li { margin-bottom: 4px; }
+details.recipe summary { list-style: none; cursor: pointer; }
+details.recipe summary::-webkit-details-marker { display: none; }
+details.recipe summary .title::after { content: " ▸"; color: var(--muted); }
+details.recipe[open] summary .title::after { content: " ▾"; }
+details.recipe h4 { margin: 14px 0 4px; font-size: 14px; color: var(--accent); }
+details.recipe ul, details.recipe ol { margin: 0; padding-left: 22px; }
+details.recipe li { margin: 2px 0; }
+details.recipe p { margin: 4px 0; }
+details.recipe a { color: var(--info); }
 .log { padding-left: 18px; margin: 0; font-size: 13px; color: var(--muted); }
 .toast {
   position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg);
@@ -161,6 +170,7 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
       <button class="tab" role="tab" data-tab="overview">개요</button>
       <button class="tab" role="tab" data-tab="menu">식단</button>
       <button class="tab" role="tab" data-tab="shopping">장보기·Sign-up</button>
+      <button class="tab" role="tab" data-tab="recipes">레시피</button>
       <button class="tab" role="tab" data-tab="logistics">준비물·Logistics</button>
       <button class="tab" role="tab" data-tab="todo">To-do</button>
     </div>
@@ -169,6 +179,7 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
     <section id="tab-overview"></section>
     <section id="tab-menu" hidden></section>
     <section id="tab-shopping" hidden></section>
+    <section id="tab-recipes" hidden></section>
     <section id="tab-logistics" hidden></section>
     <section id="tab-todo" hidden></section>
   </main>
@@ -201,9 +212,12 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
                ["quantity", "예상 수량 (50인분)"], ["source", "조달 장소", "list", SOURCES], ["owner", "담당", "list", OWNERS],
                ["bought", "구매/준비 완료", "check"], ["note", "메모", "area"]],
     logistics: [["category", "분류", "list", ["준비물", "Logistics", "기타"]], ["item", "항목"], ["detail", "내용", "area"], ["note", "메모", "area"]],
+    recipes: [["dish", "메뉴"], ["meal", "끼니"], ["servings", "분량"], ["time", "조리 시간"], ["ingredients", "재료 (한 줄에 하나, '- '로 시작)", "area"],
+              ["steps", "만드는 법 (한 줄에 한 단계, '1. '로 시작)", "area"], ["tips", "팁", "area"], ["source", "출처 링크 (한 줄에 하나)", "area"],
+              ["owner", "담당", "list", OWNERS], ["note", "메모", "area"]],
     todo: [["task", "할 일", "area"], ["owner", "담당", "list", OWNERS.concat(["전체"])], ["due", "기한"], ["done", "완료", "check"], ["note", "메모", "area"]]
   };
-  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do" };
+  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피" };
 
   var state = { data: null, live: false, tab: "overview", filters: { owner: "", status: "", q: "" } };
 
@@ -479,6 +493,45 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
     $("#tab-shopping").innerHTML = html;
   }
 
+  function richText(text) {
+    var lines = String(text || "").split(/\r?\n/), html = "", mode = "";
+    function close() { if (mode) { html += "</" + mode + ">"; mode = ""; } }
+    lines.forEach(function (ln) {
+      var t = ln.trim(); if (!t) { close(); return; }
+      var m;
+      if ((m = t.match(/^[-•]\s*(.*)$/))) { if (mode !== "ul") { close(); html += "<ul>"; mode = "ul"; } html += "<li>" + esc(m[1]) + "</li>"; }
+      else if ((m = t.match(/^\d+[.)]\s*(.*)$/))) { if (mode !== "ol") { close(); html += "<ol>"; mode = "ol"; } html += "<li>" + esc(m[1]) + "</li>"; }
+      else { close(); html += "<p>" + esc(t) + "</p>"; }
+    });
+    close();
+    return html;
+  }
+  function links(text) {
+    return String(text || "").split(/\s+/).filter(function (u) { return /^https?:\/\//.test(u); }).map(function (u) {
+      var host = u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+      return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(host) + "</a>";
+    }).join(" · ");
+  }
+
+  function renderRecipes() {
+    var rows = state.data.recipes || [];
+    var html = "<h2>레시피<span class=\"spacer\"></span>" + addBtn("recipes") + "</h2>";
+    html += '<div class="meta" style="margin-bottom:12px">분량은 50인분 기준으로 출처 레시피를 늘린 값입니다. 맛을 보며 조절해 주세요. 제목을 누르면 펼쳐집니다.</div><div class="list">';
+    rows.forEach(function (r) {
+      html += '<details class="card recipe"><summary><div class="row"><div class="body"><div class="title">' + esc(r.dish) + "</div>" +
+        '<div class="meta">' + (r.meal ? '<span class="pill">' + esc(r.meal) + "</span> " : "") + esc(r.servings) + (r.time ? " · " + esc(r.time) : "") +
+        (r.owner ? " · 담당: " + esc(r.owner) : "") + "</div></div>" + editBtn("recipes", r.id) + "</div></summary>" +
+        (r.ingredients ? "<h4>재료</h4>" + richText(r.ingredients) : "") +
+        (r.steps ? "<h4>만드는 법</h4>" + richText(r.steps) : "") +
+        (r.tips ? "<h4>팁</h4>" + richText(r.tips) : "") +
+        (r.source ? '<div class="meta">출처: ' + links(r.source) + "</div>" : "") +
+        noteHtml(r) + stamp(r) + "</details>";
+    });
+    if (!rows.length) html += '<div class="empty-state">' + (state.live ? "아직 레시피가 없습니다. Apps Script에서 setup을 다시 실행했는지 확인해 주세요." : "레시피가 없습니다.") + "</div>";
+    html += "</div>";
+    $("#tab-recipes").innerHTML = html;
+  }
+
   function renderLogistics() {
     var rows = state.data.logistics || [];
     var html = "<h2>준비물·Logistics<span class=\"spacer\"></span>" + addBtn("logistics") + "</h2>";
@@ -514,7 +567,7 @@ dialog label.check { display: flex; align-items: center; gap: 8px; font-size: 15
 
   function render() {
     if (!state.data) return;
-    renderOverview(); renderMenu(); renderShopping(); renderLogistics(); renderTodo();
+    renderOverview(); renderMenu(); renderShopping(); renderRecipes(); renderLogistics(); renderTodo();
   }
   function renderWho() {
     var n = lsGet("name");

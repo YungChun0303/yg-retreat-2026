@@ -116,6 +116,14 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent);
 .item.done .title { text-decoration: line-through; color: var(--muted); }
 .inline { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .inline select { font-size: 14px; padding: 5px 8px; }
+select.status-select {
+  width: auto; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); border: 1px solid transparent; cursor: pointer;
+}
+select.status-select.ok { background: var(--accent-soft); color: var(--accent); }
+select.status-select.warn { background: var(--warn-soft); color: var(--warn); }
+select.status-select.info { background: var(--info-soft); color: var(--info); }
+select.status-select.danger { background: var(--danger-soft); color: var(--danger); }
 .inline select.empty { color: var(--warn); border-color: var(--warn); }
 .empty-state { color: var(--muted); padding: 20px; text-align: center; }
 dialog {
@@ -203,13 +211,18 @@ details.recipe a { color: var(--info); }
   var OWNERS = CFG.OWNERS || [];
   var SOURCES = CFG.SOURCES || [];
   var MEALS = ["아침", "점심", "저녁", "야식"];
+  var STATUS = {
+    menu: ["확정", "미정", "논의 중"],
+    changes: ["논의 중", "확정", "보류", "취소"],
+    sleeping: ["논의 중", "확정"]
+  };
   var GROUP_OPTS = ["기본 아침 (3일)", "점심·저녁", "변경 1 (떡볶이)", "야식·간식", "양념·음료·일회용품·조리도구"];
 
   var FIELDS = {
     overview: [["label", "항목"], ["value", "내용", "area"], ["note", "메모", "area"]],
     menu: [["date", "날짜", "list", ["12/27 (주일)", "12/28 (월)", "12/29 (화)", "12/30 (수)"]], ["meal", "끼니", "list", MEALS],
-           ["menu", "메뉴", "area"], ["owner", "담당", "list", OWNERS], ["status", "상태", "list", ["확정", "미정", "변경 제안"]], ["note", "메모", "area"]],
-    changes: [["proposal", "제안 내용", "area"], ["proposer", "제안자 (날짜)"], ["status", "상태", "list", ["논의 중", "확정", "보류", "취소"]], ["note", "메모", "area"]],
+           ["menu", "메뉴", "area"], ["owner", "담당", "list", OWNERS], ["status", "상태", "select", STATUS.menu], ["note", "메모", "area"]],
+    changes: [["proposal", "제안 내용", "area"], ["proposer", "제안자 (날짜)"], ["status", "상태", "select", STATUS.changes], ["note", "메모", "area"]],
     shopping: [["item", "품목", "area"], ["group", "분류", "list", GROUP_OPTS], ["meal", "끼니"], ["per_serving", "1인분 기준"],
                ["quantity", "예상 수량 (50인분)"], ["source", "조달 장소", "list", SOURCES], ["owner", "담당", "list", OWNERS],
                ["bought", "구매/준비 완료", "check"], ["note", "메모", "area"]],
@@ -218,7 +231,7 @@ details.recipe a { color: var(--info); }
               ["steps", "만드는 법 (한 줄에 한 단계, '1. '로 시작)", "area"], ["tips", "팁", "area"], ["source", "출처 링크 (한 줄에 하나)", "area"],
               ["owner", "담당", "list", OWNERS], ["note", "메모", "area"]],
     sleeping: [["night", "날짜 (밤)", "list", ["12/27 (주일) 밤", "12/28 (월) 밤", "12/29 (화) 밤"]], ["room", "방", "list", ["Boys", "Girls"]],
-               ["people", "담당자 (쉼표로 구분)", "area"], ["role", "역할"], ["status", "상태", "list", ["확정", "논의 중"]], ["note", "메모", "area"]],
+               ["people", "담당자 (쉼표로 구분)", "area"], ["role", "역할"], ["status", "상태", "select", STATUS.sleeping], ["note", "메모", "area"]],
     todo: [["task", "할 일", "area"], ["owner", "담당", "list", OWNERS.concat(["전체"])], ["due", "기한"], ["done", "완료", "check"], ["note", "메모", "area"]]
   };
   var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소" };
@@ -253,9 +266,14 @@ details.recipe a { color: var(--info); }
     return '<button type="button" data-add="' + sheet + '"' + (preset ? " data-preset='" + esc(JSON.stringify(preset)) + "'" : "") + ">+ 추가</button>";
   }
   function dateKey(d) { var m = String(d).match(/(\d+)\s*\/\s*(\d+)/); return m ? (+m[1]) * 100 + (+m[2]) : 9999; }
-  function statusPill(s) {
-    var cls = { "확정": "ok", "완료": "ok", "논의 중": "warn", "미정": "warn", "변경 제안": "info", "보류": "", "취소": "danger" }[s];
-    return s ? '<span class="pill ' + (cls || "") + '">' + esc(s) + "</span>" : "";
+  function statusClass(s) {
+    return { "확정": "ok", "완료": "ok", "논의 중": "warn", "미정": "warn", "변경 제안": "info", "보류": "", "취소": "danger" }[s] || "";
+  }
+  function statusSelect(sheet, r) {
+    var opts = STATUS[sheet].slice(); if (r.status && opts.indexOf(r.status) < 0) opts.push(r.status);
+    return '<select class="status-select ' + statusClass(r.status) + '" data-inline="status" data-sheet="' + sheet + '" data-id="' + esc(r.id) + '" aria-label="상태">' +
+      (r.status ? "" : '<option value="">상태 선택</option>') +
+      opts.map(function (o) { return '<option value="' + esc(o) + '"' + (o === r.status ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
   }
   function find(sheet, id) {
     var rows = (state.data && state.data[sheet]) || [];
@@ -364,6 +382,10 @@ details.recipe a { color: var(--info); }
       var k = fd[0], label = fd[1], type = fd[2], v = row[k] == null ? "" : row[k];
       if (type === "check") {
         html += '<label class="check"><input type="checkbox" name="' + k + '"' + (truthy(v) ? " checked" : "") + "> " + esc(label) + "</label>";
+      } else if (type === "select") {
+        var opts = fd[3].slice(); if (v && opts.indexOf(v) < 0) opts.push(v);
+        html += "<label>" + esc(label) + '<select name="' + k + '">' + (v ? "" : '<option value="">선택</option>') +
+          opts.map(function (o) { return '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>";
       } else if (type === "area") {
         html += "<label>" + esc(label) + '<textarea name="' + k + '">' + esc(v) + "</textarea></label>";
       } else {
@@ -405,7 +427,7 @@ details.recipe a { color: var(--info); }
     html += "<h2>변경 제안<span class=\"spacer\"></span>" + addBtn("changes") + "</h2><div class=\"list\">";
     (d.changes || []).forEach(function (r) {
       html += '<div class="card"><div class="row"><div class="body"><div class="title">' + esc(r.proposal) + "</div>" +
-        '<div class="meta">' + statusPill(r.status) + " " + esc(r.proposer) + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("changes", r.id) + "</div></div>";
+        '<div class="meta">' + statusSelect("changes", r) + " " + esc(r.proposer) + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("changes", r.id) + "</div></div>";
     });
     if (!(d.changes || []).length) html += '<div class="empty-state">제안이 없습니다.</div>';
     html += "</div>";
@@ -434,7 +456,7 @@ details.recipe a { color: var(--info); }
       html += '<div class="card day"><h3>' + esc(k) + "</h3>";
       list.forEach(function (r) {
         html += '<div class="meal"><div class="label">' + esc(r.meal) + '</div><div class="body"><div class="title">' + esc(r.menu) + "</div>" +
-          '<div class="meta">' + statusPill(r.status) + (r.owner ? " 담당: " + esc(r.owner) : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("menu", r.id) + "</div>";
+          '<div class="meta">' + statusSelect("menu", r) + (r.owner ? " 담당: " + esc(r.owner) : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("menu", r.id) + "</div>";
       });
       html += "</div>";
     });
@@ -563,7 +585,7 @@ details.recipe a { color: var(--info); }
       html += '<div class="card day"><h3>' + esc(n || "날짜 미정") + "</h3>";
       nights[n].sort(function (a, b) { return String(a.room).localeCompare(String(b.room)); }).forEach(function (r) {
         html += '<div class="meal"><div class="label">' + esc(r.room) + '</div><div class="body"><div class="title">' + esc(r.people) + "</div>" +
-          '<div class="meta">' + statusPill(r.status) + (r.role ? " " + esc(r.role) : "") + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("sleeping", r.id) + "</div>";
+          '<div class="meta">' + statusSelect("sleeping", r) + (r.role ? " " + esc(r.role) : "") + "</div>" + noteHtml(r) + stamp(r) + "</div>" + editBtn("sleeping", r.id) + "</div>";
       });
       html += "</div>";
     });
@@ -621,9 +643,10 @@ details.recipe a { color: var(--info); }
       var row = Object.assign({}, r); row[el.dataset.field] = el.checked ? "TRUE" : "FALSE";
       save(el.dataset.toggle, row);
     } else if (el.dataset.inline) {
-      var s = find("shopping", el.dataset.id); if (!s) return;
+      var sheet = el.dataset.sheet || "shopping";
+      var s = find(sheet, el.dataset.id); if (!s) return;
       var v = el.value;
-      var go = function (val) { var row2 = Object.assign({}, s); row2[el.dataset.inline] = val; save("shopping", row2); };
+      var go = function (val) { var row2 = Object.assign({}, s); row2[el.dataset.inline] = val; save(sheet, row2).then(render); };
       if (v === "__other") {
         ask(el.dataset.inline === "owner" ? "담당" : "조달 장소", "직접 입력해 주세요.", "", false).then(function (x) { if (x) go(x); else render(); });
       } else go(v);

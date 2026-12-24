@@ -223,7 +223,7 @@ details.recipe a { color: var(--info); }
     changes: ["논의 중", "확정", "보류", "취소"],
     sleeping: ["논의 중", "확정"]
   };
-  var GROUP_OPTS = ["기본 아침 (3일)", "점심·저녁", "변경 1 (떡볶이)", "야식·간식", "양념·음료·일회용품·조리도구"];
+  var GROUP_OPTS = ["정육·델리", "냉동식품", "유제품·계란", "채소·과일", "곡물·면·빵", "한식 재료", "소스·양념", "간식·음료", "일회용품·주방용품"];
 
   var FIELDS = {
     overview: [["label", "항목"], ["value", "내용", "area"], ["note", "메모", "area"]],
@@ -528,6 +528,8 @@ details.recipe a { color: var(--info); }
     });
     var groups = [], byGroup = {};
     rows.forEach(function (r) { if (!byGroup[r.group]) { byGroup[r.group] = []; groups.push(r.group); } byGroup[r.group].push(r); });
+    var gk = function (g) { var i = GROUP_OPTS.indexOf(g); return i < 0 ? 99 : i; };
+    groups.sort(function (a, b) { return gk(a) - gk(b); });
     groups.forEach(function (g) {
       html += "<h3>" + esc(g || "기타") + "</h3><div class=\"list\">";
       byGroup[g].forEach(function (r) {

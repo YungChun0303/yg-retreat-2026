@@ -117,7 +117,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent);
 .progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
 .progress > div { height: 100%; background: var(--accent); transition: width .3s; }
 .item.done .title { text-decoration: line-through; color: var(--muted); }
-.inline { display: grid; grid-template-columns: minmax(0, 340px); gap: 6px; margin-top: 8px; }
+.inline { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .inline select { font-size: 14px; padding: 5px 8px; }
 select.status-select {
   width: auto; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 999px;
@@ -217,6 +217,7 @@ details.recipe a { color: var(--info); }
   var API = (CFG.API_URL || "").trim();
   var OWNERS = CFG.OWNERS || [];
   var SOURCES = CFG.SOURCES || [];
+  var SOURCE_OWNERS = CFG.SOURCE_OWNERS || {};
   var MEALS = ["아침", "점심", "저녁", "야식"];
   var STATUS = {
     menu: ["확정", "미정", "논의 중"],
@@ -231,7 +232,7 @@ details.recipe a { color: var(--info); }
            ["menu", "메뉴", "area"], ["owner", "담당", "list", OWNERS], ["status", "상태", "select", STATUS.menu], ["note", "메모", "area"]],
     changes: [["proposal", "제안 내용", "area"], ["proposer", "제안자 (날짜)"], ["status", "상태", "select", STATUS.changes], ["note", "메모", "area"]],
     shopping: [["item", "품목", "area"], ["group", "분류", "list", GROUP_OPTS], ["meal", "끼니"], ["per_serving", "1인분 기준"],
-               ["quantity", "예상 수량 (50인분)"], ["source", "조달 장소 (담당)", "list", SOURCES],
+               ["quantity", "예상 수량 (50인분)"], ["source", "조달 장소", "list", SOURCES], ["owner", "담당", "list", OWNERS],
                ["bought", "구매/준비 완료", "check"], ["note", "메모", "area"]],
     logistics: [["category", "분류", "list", ["준비물", "Logistics", "기타"]], ["item", "항목"], ["detail", "내용", "area"], ["note", "메모", "area"]],
     recipes: [["dish", "메뉴"], ["meal", "끼니"], ["servings", "분량"], ["time", "조리 시간"], ["ingredients", "재료 (한 줄에 하나, '- '로 시작)", "area"],
@@ -245,7 +246,7 @@ details.recipe a { color: var(--info); }
   };
   var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소", schedule: "일정" };
 
-  var state = { data: null, live: false, tab: "overview", filters: { source: "", status: "", q: "" } };
+  var state = { data: null, live: false, tab: "overview", filters: { owner: "", source: "", status: "", q: "" } };
 
   // ---------- storage (per-viewer conveniences only) ----------
   function lsGet(k) { try { return localStorage.getItem("ygm." + k); } catch (e) { return null; } }
@@ -429,6 +430,8 @@ details.recipe a { color: var(--info); }
           var el = f.elements[fd[0]];
           out[fd[0]] = fd[2] === "check" ? (el.checked ? "TRUE" : "FALSE") : el.value.trim();
         });
+        // A new store brings its shopper with it, unless the owner was also changed by hand.
+        if (sheet === "shopping" && out.source !== (row.source || "") && out.owner === (row.owner || "") && SOURCE_OWNERS[out.source]) out.owner = SOURCE_OWNERS[out.source];
         save(sheet, out);
       } else if (act === "delete") {
         if (confirm("이 항목을 삭제할까요?")) remove(sheet, row.id);
@@ -498,21 +501,27 @@ details.recipe a { color: var(--info); }
   function renderShopping() {
     var all = state.data.shopping || [], f = state.filters;
     var done = all.filter(function (r) { return truthy(r.bought); }).length;
-    var unassigned = all.filter(function (r) { return !r.source; }).length;
+    var unassigned = all.filter(function (r) { return !r.owner; }).length;
+    var owners = OWNERS.slice();
+    all.forEach(function (r) { if (r.owner && owners.indexOf(r.owner) < 0) owners.push(r.owner); });
     var sources = SOURCES.slice();
     all.forEach(function (r) { if (r.source && sources.indexOf(r.source) < 0) sources.push(r.source); });
 
     var html = "<h2>장보기·Sign-up<span class=\"spacer\"></span>" + addBtn("shopping") + "</h2>";
     html += '<div class="card" style="margin-bottom:12px"><div class="meta">구매/준비 완료 <b>' + done + "</b> / " + all.length +
-      " · 조달 장소 없음 <b>" + unassigned + '</b></div><div class="progress"><div style="width:' + (all.length ? Math.round(done / all.length * 100) : 0) + '%"></div></div>' +
-      '<div class="meta">수량은 50인분 기준 초안입니다. 매장에서 포장 크기를 보고 조정해 주세요. 조달 장소는 각 항목에서 바로 고를 수 있고, 괄호 안이 그곳에서 사는 사람입니다.</div></div>';
+      " · 담당 없음 <b>" + unassigned + '</b></div><div class="progress"><div style="width:' + (all.length ? Math.round(done / all.length * 100) : 0) + '%"></div></div>' +
+      '<div class="meta">수량은 50인분 기준 초안입니다. 매장에서 포장 크기를 보고 조정해 주세요. 조달 장소를 고르면 담당이 자동으로 정해집니다 (담당은 따로 바꿀 수도 있음).</div></div>';
     html += '<div class="filters">' +
+      '<select id="f-owner"><option value="">담당: 전체</option><option value="__none"' + (f.owner === "__none" ? " selected" : "") + ">담당 없음</option>" +
+      owners.map(function (o) { return '<option value="' + esc(o) + '"' + (f.owner === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" +
       '<select id="f-source"><option value="">조달 장소: 전체</option><option value="__none"' + (f.source === "__none" ? " selected" : "") + ">조달 장소 없음</option>" +
       sources.map(function (o) { return '<option value="' + esc(o) + '"' + (f.source === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" +
       '<select id="f-status"><option value="">상태: 전체</option><option value="todo"' + (f.status === "todo" ? " selected" : "") + '>미완료</option><option value="done"' + (f.status === "done" ? " selected" : "") + ">완료</option></select>" +
       '<input id="f-q" type="text" placeholder="품목 검색" value="' + esc(f.q) + '"></div>';
 
     var rows = all.filter(function (r) {
+      if (f.owner === "__none" && r.owner) return false;
+      if (f.owner && f.owner !== "__none" && r.owner !== f.owner) return false;
       if (f.source === "__none" && r.source) return false;
       if (f.source && f.source !== "__none" && r.source !== f.source) return false;
       if (f.status === "todo" && truthy(r.bought)) return false;
@@ -534,7 +543,8 @@ details.recipe a { color: var(--info); }
           '<div class="meta">' + (r.meal ? '<span class="pill">' + esc(r.meal) + "</span> " : "") + esc(r.quantity) + (r.per_serving ? " · 1인분 " + esc(r.per_serving) : "") + "</div>" +
           noteHtml(r) +
           '<div class="inline">' +
-          '<select data-inline="source" data-id="' + esc(r.id) + '" class="' + (r.source ? "" : "empty") + '" aria-label="조달 장소">' + optionList(SOURCES, r.source, "조달 장소 선택") + "</select>" +
+          '<select data-inline="owner" data-id="' + esc(r.id) + '" class="' + (r.owner ? "" : "empty") + '" aria-label="담당">' + optionList(OWNERS, r.owner, "담당 선택") + "</select>" +
+          '<select data-inline="source" data-id="' + esc(r.id) + '" aria-label="조달 장소">' + optionList(SOURCES, r.source, "조달 장소 선택") + "</select>" +
           "</div>" + stamp(r) + "</div>" + editBtn("shopping", r.id) + "</div></div>";
       });
       html += "</div>";
@@ -689,11 +699,15 @@ details.recipe a { color: var(--info); }
       var sheet = el.dataset.sheet || "shopping";
       var s = find(sheet, el.dataset.id); if (!s) return;
       var v = el.value;
-      var go = function (val) { var row2 = Object.assign({}, s); row2[el.dataset.inline] = val; save(sheet, row2).then(render); };
+      var go = function (val) {
+        var row2 = Object.assign({}, s); row2[el.dataset.inline] = val;
+        if (el.dataset.inline === "source" && SOURCE_OWNERS[val]) row2.owner = SOURCE_OWNERS[val];
+        save(sheet, row2).then(render);
+      };
       if (v === "__other") {
         ask(el.dataset.inline === "owner" ? "담당" : "조달 장소", "직접 입력해 주세요.", "", false).then(function (x) { if (x) go(x); else render(); });
       } else go(v);
-    } else if (el.id === "f-source" || el.id === "f-status") {
+    } else if (el.id === "f-owner" || el.id === "f-source" || el.id === "f-status") {
       state.filters[el.id.slice(2)] = el.value; lsSet("filters", JSON.stringify(state.filters)); renderShopping();
     }
   });
@@ -714,7 +728,7 @@ details.recipe a { color: var(--info); }
 
   // ---------- init ----------
   $("#dl-owners").innerHTML = OWNERS.map(function (o) { return '<option value="' + esc(o) + '">'; }).join("");
-  try { var sf = JSON.parse(lsGet("filters") || "null"); if (sf) { delete sf.owner; state.filters = Object.assign(state.filters, sf, { q: "" }); } } catch (e) {}
+  try { var sf = JSON.parse(lsGet("filters") || "null"); if (sf) state.filters = Object.assign(state.filters, sf, { q: "" }); } catch (e) {}
   renderWho();
   showTab(lsGet("tab") || "overview");
   load();

@@ -103,6 +103,9 @@ h3 { font-size: 15px; margin: 18px 0 8px; color: var(--muted); }
 .meal { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
 .meal:first-of-type { border-top: 0; padding-top: 0; }
 .meal .label { font-weight: 700; color: var(--accent); font-size: 14px; padding-top: 1px; }
+.meal.sched { grid-template-columns: 112px 1fr auto; }
+.meal.sched .label { color: var(--muted, inherit); font-weight: 600; font-size: 13px; }
+.meal.sched.is-meal .label, .meal.sched.is-meal .title { color: var(--accent); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .filters select, .filters input { flex: 1 1 150px; }
 select, input[type="text"], input[type="password"], textarea {
@@ -158,6 +161,8 @@ details.recipe a { color: var(--info); }
   .kv dd { margin-bottom: 8px; }
   .meal { grid-template-columns: 1fr auto; }
   .meal .label { grid-column: 1 / -1; }
+  .meal.sched { grid-template-columns: 92px 1fr auto; }
+  .meal.sched .label { grid-column: auto; font-size: 12px; }
 }
 </style>
 </head>
@@ -176,6 +181,7 @@ details.recipe a { color: var(--info); }
   <nav>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="overview">개요</button>
+      <button class="tab" role="tab" data-tab="schedule">일정</button>
       <button class="tab" role="tab" data-tab="menu">식단</button>
       <button class="tab" role="tab" data-tab="shopping">장보기·Sign-up</button>
       <button class="tab" role="tab" data-tab="recipes">레시피</button>
@@ -186,6 +192,7 @@ details.recipe a { color: var(--info); }
   </nav>
   <main>
     <section id="tab-overview"></section>
+    <section id="tab-schedule" hidden></section>
     <section id="tab-menu" hidden></section>
     <section id="tab-shopping" hidden></section>
     <section id="tab-recipes" hidden></section>
@@ -232,9 +239,11 @@ details.recipe a { color: var(--info); }
               ["owner", "담당", "list", OWNERS], ["note", "메모", "area"]],
     sleeping: [["night", "날짜 (밤)", "list", ["12/27 (주일) 밤", "12/28 (월) 밤", "12/29 (화) 밤"]], ["room", "방", "list", ["Boys", "Girls"]],
                ["people", "담당자 (쉼표로 구분)", "area"], ["role", "역할"], ["status", "상태", "select", STATUS.sleeping], ["note", "메모", "area"]],
+    schedule: [["date", "날짜", "list", ["12/27 (주일)", "12/28 (월)", "12/29 (화)", "12/30 (수)"]], ["time", "시간 (예: 6:30 – 7:30pm)"],
+               ["activity", "일정", "area"], ["meal", "식사 연결 (식단 카드에 시간 표시)", "select", [""].concat(MEALS)], ["note", "메모", "area"]],
     todo: [["task", "할 일", "area"], ["owner", "담당", "list", OWNERS.concat(["전체"])], ["due", "기한"], ["done", "완료", "check"], ["note", "메모", "area"]]
   };
-  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소" };
+  var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소", schedule: "일정" };
 
   var state = { data: null, live: false, tab: "overview", filters: { owner: "", status: "", q: "" } };
 
@@ -264,6 +273,19 @@ details.recipe a { color: var(--info); }
   }
   function addBtn(sheet, preset) {
     return '<button type="button" data-add="' + sheet + '"' + (preset ? " data-preset='" + esc(JSON.stringify(preset)) + "'" : "") + ">+ 추가</button>";
+  }
+  // Minutes after midnight for a time like "6:30 – 7:30pm" or "12am"; times before 5am count as the next day.
+  function timeKey(t) {
+    var s = String(t).toLowerCase(), m = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+    if (!m) return 9999;
+    var ap = m[3] || (s.match(/(am|pm)/g) || []).pop() || "", h = +m[1] % 12;
+    if (ap === "pm") h += 12;
+    if (h < 5) h += 24;
+    return h * 60 + (+m[2] || 0);
+  }
+  function mealTime(date, meal) {
+    var hit = (state.data.schedule || []).filter(function (r) { return r.date === date && r.meal === meal; })[0];
+    return hit ? hit.time : "";
   }
   function dateKey(d) { var m = String(d).match(/(\d+)\s*\/\s*(\d+)/); return m ? (+m[1]) * 100 + (+m[2]) : 9999; }
   function statusClass(s) {
@@ -456,7 +478,7 @@ details.recipe a { color: var(--info); }
       html += '<div class="card day"><h3>' + esc(k) + "</h3>";
       list.forEach(function (r) {
         html += '<div class="meal"><div class="label">' + esc(r.meal) + '</div><div class="body"><div class="title">' + esc(r.menu) + "</div>" +
-          '<div class="meta">' + statusSelect("menu", r) + (r.owner ? " 담당: " + esc(r.owner) : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("menu", r.id) + "</div>";
+          '<div class="meta">' + (mealTime(r.date, r.meal) ? '<span class="pill">' + esc(mealTime(r.date, r.meal)) + "</span> " : "") + statusSelect("menu", r) + (r.owner ? " 담당: " + esc(r.owner) : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("menu", r.id) + "</div>";
       });
       html += "</div>";
     });
@@ -594,6 +616,25 @@ details.recipe a { color: var(--info); }
     $("#tab-sleeping").innerHTML = html;
   }
 
+  function renderSchedule() {
+    var rows = state.data.schedule || [];
+    var html = "<h2>일정 (Tentative Schedule)<span class=\"spacer\"></span>" + addBtn("schedule") + "</h2>";
+    html += '<div class="meta" style="margin-bottom:12px">조수안 전도사님이 보내 주신 tentative schedule입니다. 식사 시간은 바뀌지 않을 예정입니다. 식사 시간은 식단 탭에도 표시됩니다.</div>';
+    var days = {}, order = [];
+    rows.forEach(function (r) { if (!days[r.date]) { days[r.date] = []; order.push(r.date); } days[r.date].push(r); });
+    order.sort(function (a, b) { return dateKey(a) - dateKey(b); });
+    order.forEach(function (d, i) {
+      html += '<div class="card day"><h3>' + esc(d || "날짜 미정") + " · Day " + (i + 1) + "</h3>";
+      days[d].sort(function (a, b) { return timeKey(a.time) - timeKey(b.time); }).forEach(function (r) {
+        html += '<div class="meal sched' + (r.meal ? " is-meal" : "") + '"><div class="label">' + esc(r.time) + '</div><div class="body"><div class="title">' + esc(r.activity) +
+          (r.meal ? ' <span class="pill ok">' + esc(r.meal) + "</span>" : "") + "</div>" + noteHtml(r) + "</div>" + editBtn("schedule", r.id) + "</div>";
+      });
+      html += "</div>";
+    });
+    if (!rows.length) html += '<div class="empty-state">' + (state.live ? "아직 일정이 없습니다. Apps Script에 새 Code.gs를 붙여 넣고 setup 실행, New version 배포를 했는지 확인해 주세요." : "일정이 없습니다.") + "</div>";
+    $("#tab-schedule").innerHTML = html;
+  }
+
   function renderTodo() {
     var rows = state.data.todo || [];
     var html = "<h2>To-do<span class=\"spacer\"></span>" + addBtn("todo") + "</h2><div class=\"list\">";
@@ -612,7 +653,7 @@ details.recipe a { color: var(--info); }
 
   function render() {
     if (!state.data) return;
-    renderOverview(); renderMenu(); renderShopping(); renderRecipes(); renderLogistics(); renderSleeping(); renderTodo();
+    renderOverview(); renderSchedule(); renderMenu(); renderShopping(); renderRecipes(); renderLogistics(); renderSleeping(); renderTodo();
   }
   function renderWho() {
     var n = lsGet("name");

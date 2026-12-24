@@ -1266,5 +1266,537 @@ window.SEED_DATA = {
    "updated_by": "전융 (Claude)",
    "updated_at": "2026-12-21"
   }
+ ],
+ "schedule": [
+  {
+   "id": "scsu01",
+   "date": "12/27 (주일)",
+   "time": "2:30pm",
+   "activity": "Departure (KPC 출발)",
+   "meal": "",
+   "note": "4:40pm 도착 예정 (조수안 전도사님, 12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu02",
+   "date": "12/27 (주일)",
+   "time": "5 – 6pm",
+   "activity": "Arrival and Free Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu03",
+   "date": "12/27 (주일)",
+   "time": "6 – 6:30pm",
+   "activity": "Orientation",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu04",
+   "date": "12/27 (주일)",
+   "time": "6:30 – 7:30pm",
+   "activity": "Dinner",
+   "meal": "저녁",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu05",
+   "date": "12/27 (주일)",
+   "time": "7:30 – 9pm",
+   "activity": "Worship 1 Belonging",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu06",
+   "date": "12/27 (주일)",
+   "time": "9 – 10:30pm",
+   "activity": "Icebreaker & Games",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu07",
+   "date": "12/27 (주일)",
+   "time": "10:30 – 11pm",
+   "activity": "Late-Night Snack",
+   "meal": "야식",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu08",
+   "date": "12/27 (주일)",
+   "time": "11pm – 12am",
+   "activity": "Get Ready for Bed",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scsu09",
+   "date": "12/27 (주일)",
+   "time": "12am",
+   "activity": "Lights Out",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo01",
+   "date": "12/28 (월)",
+   "time": "7am",
+   "activity": "Wake Up",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo02",
+   "date": "12/28 (월)",
+   "time": "8 – 8:30am",
+   "activity": "Morning Prayer",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo03",
+   "date": "12/28 (월)",
+   "time": "8:30 – 9:30am",
+   "activity": "Breakfast & Devotional",
+   "meal": "아침",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo04",
+   "date": "12/28 (월)",
+   "time": "9:30 – 10am",
+   "activity": "Daily Briefing",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo05",
+   "date": "12/28 (월)",
+   "time": "10 – 11:30am",
+   "activity": "Worship 2 Welcoming",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo06",
+   "date": "12/28 (월)",
+   "time": "11:30am – 12pm",
+   "activity": "Small Group",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo07",
+   "date": "12/28 (월)",
+   "time": "12 – 12:30pm",
+   "activity": "Free Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo08",
+   "date": "12/28 (월)",
+   "time": "12:30 – 2pm",
+   "activity": "Lunch & Free Time",
+   "meal": "점심",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo09",
+   "date": "12/28 (월)",
+   "time": "2 – 3:30pm",
+   "activity": "Worship 3 Caring",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo10",
+   "date": "12/28 (월)",
+   "time": "3:30 – 4pm",
+   "activity": "Small Group",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo11",
+   "date": "12/28 (월)",
+   "time": "4 – 5pm",
+   "activity": "Game Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo12",
+   "date": "12/28 (월)",
+   "time": "5 – 6pm",
+   "activity": "Free Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo13",
+   "date": "12/28 (월)",
+   "time": "6 – 7:30pm",
+   "activity": "Dinner and Free Time",
+   "meal": "저녁",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo14",
+   "date": "12/28 (월)",
+   "time": "7:30 – 9pm",
+   "activity": "Worship 4 Gathering",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo15",
+   "date": "12/28 (월)",
+   "time": "9 – 9:30pm",
+   "activity": "Small Group",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo16",
+   "date": "12/28 (월)",
+   "time": "9:30 – 11pm",
+   "activity": "Late-Night Snack",
+   "meal": "야식",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo17",
+   "date": "12/28 (월)",
+   "time": "11pm – 12am",
+   "activity": "Get Ready for Bed",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scmo18",
+   "date": "12/28 (월)",
+   "time": "12am",
+   "activity": "Lights Out",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu01",
+   "date": "12/29 (화)",
+   "time": "7am",
+   "activity": "Wake Up",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu02",
+   "date": "12/29 (화)",
+   "time": "8 – 8:30am",
+   "activity": "Morning Prayer",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu03",
+   "date": "12/29 (화)",
+   "time": "8:30 – 9:30am",
+   "activity": "Breakfast & Devotional",
+   "meal": "아침",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu04",
+   "date": "12/29 (화)",
+   "time": "9:30 – 10am",
+   "activity": "Daily Briefing",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu05",
+   "date": "12/29 (화)",
+   "time": "10 – 11:30am",
+   "activity": "Worship 5 Serving",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu06",
+   "date": "12/29 (화)",
+   "time": "11:30am – 12pm",
+   "activity": "Small Group",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu07",
+   "date": "12/29 (화)",
+   "time": "12 – 12:30pm",
+   "activity": "Free Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu08",
+   "date": "12/29 (화)",
+   "time": "12:30 – 2pm",
+   "activity": "Lunch & Free Time",
+   "meal": "점심",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu09",
+   "date": "12/29 (화)",
+   "time": "2 – 3:30pm",
+   "activity": "Worship 6 Leading",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu10",
+   "date": "12/29 (화)",
+   "time": "3:30 – 4pm",
+   "activity": "Small Group",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu11",
+   "date": "12/29 (화)",
+   "time": "4 – 5pm",
+   "activity": "Game Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu12",
+   "date": "12/29 (화)",
+   "time": "5 – 6pm",
+   "activity": "Skit Prep Time",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu13",
+   "date": "12/29 (화)",
+   "time": "6 – 7:30pm",
+   "activity": "Dinner and Free Time",
+   "meal": "저녁",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu14",
+   "date": "12/29 (화)",
+   "time": "7:30 – 9pm",
+   "activity": "Worship 7 Discipling",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu15",
+   "date": "12/29 (화)",
+   "time": "9 – 10pm",
+   "activity": "Small Groups & Prayer",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu16",
+   "date": "12/29 (화)",
+   "time": "10 – 11pm",
+   "activity": "Skit Presentations",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu17",
+   "date": "12/29 (화)",
+   "time": "11pm – 12am",
+   "activity": "Late-Night Snack",
+   "meal": "야식",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu18",
+   "date": "12/29 (화)",
+   "time": "12 – 1am",
+   "activity": "Get Ready for Bed",
+   "meal": "",
+   "note": "원본 시간표에는 12-1pm으로 적혀 있음 (1am으로 보임)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "sctu19",
+   "date": "12/29 (화)",
+   "time": "1am",
+   "activity": "Lights Out",
+   "meal": "",
+   "note": "원본 시간표에는 1pm으로 적혀 있음 (1am으로 보임)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe01",
+   "date": "12/30 (수)",
+   "time": "7am",
+   "activity": "Wake Up",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe02",
+   "date": "12/30 (수)",
+   "time": "8 – 8:30am",
+   "activity": "Morning Prayer",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe03",
+   "date": "12/30 (수)",
+   "time": "8:30 – 9:30am",
+   "activity": "Breakfast & Devotional",
+   "meal": "아침",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe04",
+   "date": "12/30 (수)",
+   "time": "9:30 – 10am",
+   "activity": "Daily Briefing",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe05",
+   "date": "12/30 (수)",
+   "time": "10 – 11:30am",
+   "activity": "Worship 8 Witnessing",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe06",
+   "date": "12/30 (수)",
+   "time": "11:30am – 12:30pm",
+   "activity": "Facility Cleanup",
+   "meal": "",
+   "note": "",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  },
+  {
+   "id": "scwe07",
+   "date": "12/30 (수)",
+   "time": "12:30pm",
+   "activity": "Depart for KPC",
+   "meal": "점심",
+   "note": "점심은 돌아오는 차에서",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24"
+  }
  ]
-};
+}

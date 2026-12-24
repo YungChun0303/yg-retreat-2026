@@ -1,4 +1,4 @@
-// 시작 데이터 (docs/20261221_retreat_meal_plan.md 기준). 미리보기 모드와 Apps Script setup()에서 사용.
+// 시작 데이터 (2026-12-24 Google Sheet 기준). 미리보기 모드와 Apps Script setup()에서 사용.
 window.SEED_DATA = {
  "overview": [
   {
@@ -12,18 +12,18 @@ window.SEED_DATA = {
   {
    "id": "ov02",
    "label": "장소",
-   "value": "Green Pasture",
+   "value": "Green Pastures Christian Retreat Center\n1936 Us Highway 67 Meredosia, IL (US) 62665",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:42"
   },
   {
    "id": "ov03",
    "label": "인원",
-   "value": "학생 30명, 어른 14명(YG 졸업생, Helpers, 목회자), 총 44명(확정)",
+   "value": "학생 30명, 어른 13명(YG 졸업생, Helpers, 목회자), 총 43명 (변경)",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-22 13:10"
   },
   {
    "id": "ov04",
@@ -37,25 +37,25 @@ window.SEED_DATA = {
    "id": "ov05",
    "label": "섬김팀",
    "value": "조수안 전도사님, 전융/문홍석, 한혜림/허규성, 조다슬 집사님",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "Other Staff: Pastor Abe, Minhyuk, Mina, Jadon, Brian, Yein, Yena",
+   "updated_by": "조수안",
+   "updated_at": "2026-12-22 13:02"
   },
   {
    "id": "ov06",
    "label": "조달 장소",
-   "value": "Costco, Sam's Club, 교회 (church), Green Pasture (현지에 있는 것)",
+   "value": "Costco, Sam's Club, 교회 (KPC), Green Pasture (현지에 있는 것)",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:01"
   },
   {
    "id": "ov07",
    "label": "일회용품",
-   "value": "끼니당 50개. Bowls (그릇), Spoons (숟가락), Forks (포크), Plastic Knives (플라스틱 나이프)는 교회에 충분히 있음",
+   "value": "끼니당 50개. Plates (접시), Chopsticks (나무젓가락), Cup (컵), Bowls (그릇), Spoons (숟가락), Forks (포크), Plastic Knives (플라스틱 나이프)는 교회에서 챙겨감",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "조수안",
+   "updated_at": "2026-12-21 10:56"
   }
  ],
  "menu": [
@@ -63,12 +63,12 @@ window.SEED_DATA = {
    "id": "mn01",
    "date": "12/27 (주일)",
    "meal": "저녁",
-   "menu": "조다슬 집사님 추천 메뉴",
-   "owner": "조다슬",
-   "status": "미정",
-   "note": "변경 2가 확정되면 한혜림 집사님이 맡음",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "menu": "돼지 불고기, 밥",
+   "owner": "한혜림/허규성",
+   "status": "확정",
+   "note": "고기는 집에서 양념해 와서 도착 후 굽고 밥만 지음 (12/22 카톡). 4:40pm 도착 예정",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:15"
   },
   {
    "id": "mn02",
@@ -76,10 +76,10 @@ window.SEED_DATA = {
    "meal": "야식",
    "menu": "Cup Noodles (컵라면), Fried Rice (볶음밥), Snacks (과자), Nuts (견과류), Fruit (과일)",
    "owner": "",
-   "status": "미정",
+   "status": "확정",
    "note": "밤별 야식 배분은 임시 안",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-22 13:12"
   },
   {
    "id": "mn03",
@@ -96,12 +96,12 @@ window.SEED_DATA = {
    "id": "mn04",
    "date": "12/28 (월)",
    "meal": "점심",
-   "menu": "Sobaba Chicken Rice Bowl (소바바 치킨 덮밥), Salad (샐러드)",
+   "menu": "떡볶이, 어묵국, 밥",
    "owner": "한혜림/허규성",
    "status": "확정",
-   "note": "변경 1이 확정되면 Tteokbokki (떡볶이) + Fish Cake Soup (어묵국)",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "",
+   "updated_by": "한혜림/허규성",
+   "updated_at": "2026-12-22 20:11"
   },
   {
    "id": "mn05",
@@ -120,10 +120,10 @@ window.SEED_DATA = {
    "meal": "야식",
    "menu": "Udon (우동), Dumplings (만두), Fruit (과일)",
    "owner": "",
-   "status": "미정",
+   "status": "확정",
    "note": "밤별 야식 배분은 임시 안",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-24 15:08"
   },
   {
    "id": "mn07",
@@ -140,23 +140,23 @@ window.SEED_DATA = {
    "id": "mn08",
    "date": "12/29 (화)",
    "meal": "점심",
-   "menu": "Hamburgers (햄버거), Hot Dogs (핫도그), Chili (칠리), Salad Platter (샐러드 플래터)",
-   "owner": "",
+   "menu": "소바바 치킨 덮밥",
+   "owner": "한혜림/허규성",
    "status": "확정",
-   "note": "변경 1이 확정되면 Sobaba Chicken Rice Bowl (소바바 치킨 덮밥)",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 1 확정 (12/22): 원래 12/28 점심 메뉴를 하루 미룸. Hamburgers/Hot Dogs/Chili (햄버거/핫도그/칠리)는 빠짐",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:12"
   },
   {
    "id": "mn09",
    "date": "12/29 (화)",
    "meal": "저녁",
-   "menu": "Spam & Egg Rice Bowl (스팸 계란 덮밥), Egg Rolls (에그롤)",
-   "owner": "",
-   "status": "확정",
-   "note": "변경 2가 확정되면 조다슬 집사님이 섬김(메뉴 미정)",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "menu": "조다슬 집사님 메뉴 (미정)",
+   "owner": "조다슬",
+   "status": "미정",
+   "note": "변경 2 확정 (12/21). 화요일 오후 박 목사님·이 목사님이 Raising Cane's 치킨을 사 오실 예정 → 양 조절에 참고",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:15"
   },
   {
    "id": "mn10",
@@ -164,10 +164,10 @@ window.SEED_DATA = {
    "meal": "야식",
    "menu": "Cup Noodles (컵라면), Snacks (과자), Fruit (과일)",
    "owner": "",
-   "status": "미정",
+   "status": "확정",
    "note": "밤별 야식 배분은 임시 안",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-24 15:08"
   },
   {
    "id": "mn11",
@@ -187,9 +187,9 @@ window.SEED_DATA = {
    "menu": "차에서 먹을 Sandwich Platter (샌드위치 플래터) — Sam's Club, 또는 Costco Hoagies (호기 샌드위치)",
    "owner": "",
    "status": "확정",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "제안 4: Hot Dogs (핫도그)를 돌아오는 길에 먹는 안 논의 중",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:16"
   }
  ],
  "changes": [
@@ -197,19 +197,37 @@ window.SEED_DATA = {
    "id": "ch01",
    "proposal": "12/28(월) 점심을 Tteokbokki (떡볶이) + Fish Cake Soup (어묵국)으로 하고, 원래 점심 메뉴를 하루씩 뒤로 미룸",
    "proposer": "한혜림 (12/20)",
-   "status": "논의 중",
-   "note": "전융 찬성. 적용하면 Hamburgers/Hot Dogs/Chili (햄버거/핫도그/칠리)가 들어갈 자리가 없음. 뺄지, 다른 끼니로 옮길지 결정 필요",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "status": "확정",
+   "note": "12/22 확정: 12/28(월) 점심은 떡볶이, 어묵국, 밥 (한혜림 집사님). 원래 월요일 점심(소바바 치킨 덮밥)은 12/29(화) 점심으로 옮김. Hamburgers/Chili (햄버거/칠리)는 뺌. Hot Dogs (핫도그)는 변경 4에서 논의",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:12"
   },
   {
    "id": "ch02",
    "proposal": "조다슬 집사님이 주일 저녁 대신 12/29(화) 저녁을 섬기고, 한혜림 집사님이 12/27(주일) 저녁을 맡음",
    "proposer": "전융 (12/21)",
+   "status": "확정",
+   "note": "한혜림 집사님 수락 (12/21): 주일 저녁 메뉴는 생각해서 알려 주시기로 함. 화요일 저녁 메뉴는 조다슬 집사님과 확인 필요",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:31"
+  },
+  {
+   "id": "ch03",
+   "proposal": "원래 화요일 저녁 메뉴(스팸 계란 덮밥, Egg Rolls (에그롤))를 12/27(주일) 저녁에 함",
+   "proposer": "한혜림 (12/21)",
+   "status": "취소",
+   "note": "주일 저녁은 돼지 불고기로 확정 (한혜림 집사님, 12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
+  },
+  {
+   "id": "ch04",
+   "proposal": "화요일 점심의 Hamburgers/Hot Dogs/Chili (햄버거/핫도그/칠리)를 Hot Dogs (핫도그)로 바꿔, 12/30(수) 돌아오는 길에 아이들이 먹게 함",
+   "proposer": "한혜림 (12/21)",
    "status": "논의 중",
-   "note": "한혜림 집사님 답변 대기. 적용하면 주일·화요일 저녁 메뉴를 다시 정해야 함",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 1 확정 (12/22)으로 화요일 점심은 소바바 치킨 덮밥이 됨. 남은 결정: 12/30(수) 돌아오는 길에 Hot Dogs (핫도그)를 먹을지, Sandwich Platter (샌드위치 플래터)를 대신할지 같이 할지. 버스에서 먹으려면 출발 전에 데워 foil로 싸 가야 함",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   }
  ],
  "shopping": [
@@ -220,12 +238,12 @@ window.SEED_DATA = {
    "item": "Cereal (시리얼)",
    "per_serving": "약 1.25 oz",
    "quantity": "약 190 oz → 대용량 박스 4개 (2–3종류)",
-   "source": "",
+   "source": "Costco",
    "owner": "",
    "bought": "FALSE",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-24 15:08"
   },
   {
    "id": "sh02",
@@ -234,12 +252,12 @@ window.SEED_DATA = {
    "item": "Milk (우유)",
    "per_serving": "약 8 oz",
    "quantity": "약 9 gal (2 gal 팩 × 4–5)",
-   "source": "",
+   "source": "Costco",
    "owner": "",
    "bought": "FALSE",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-24 15:08"
   },
   {
    "id": "sh03",
@@ -276,12 +294,12 @@ window.SEED_DATA = {
    "item": "Eggs (계란)",
    "per_serving": "1.5개",
    "quantity": "약 225개 → 60개입 4판",
-   "source": "",
+   "source": "Costco",
    "owner": "",
    "bought": "FALSE",
    "note": "작년에 많이 남아서 줄임",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-24 15:10"
   },
   {
    "id": "sh06",
@@ -343,20 +361,20 @@ window.SEED_DATA = {
    "id": "sh10",
    "group": "점심·저녁",
    "meal": "12/27 저녁",
-   "item": "메뉴 확정 후 작성",
+   "item": "돼지 불고기 재료 (품목은 한혜림 집사님이 작성)",
    "per_serving": "",
    "quantity": "",
    "source": "",
-   "owner": "",
+   "owner": "한혜림/허규성",
    "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "돼지고기(또는 닭고기)를 집에서 양념해 가져오기로 함 (12/22). 품목과 수량은 한혜림 집사님이 이 항목을 고치거나 + 추가로 넣어 주세요",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:15"
   },
   {
    "id": "sh11",
    "group": "점심·저녁",
-   "meal": "12/28 점심",
+   "meal": "12/29 점심",
    "item": "Sobaba Chicken (소바바 치킨)",
    "per_serving": "약 5 oz",
    "quantity": "약 16 lb (봉 크기 확인)",
@@ -364,13 +382,13 @@ window.SEED_DATA = {
    "owner": "한혜림/허규성",
    "bought": "FALSE",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh12",
    "group": "점심·저녁",
-   "meal": "12/28 점심",
+   "meal": "12/29 점심",
    "item": "Sauce (소스)",
    "per_serving": "",
    "quantity": "동봉 소스 + 여분",
@@ -378,13 +396,13 @@ window.SEED_DATA = {
    "owner": "한혜림/허규성",
    "bought": "FALSE",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh13",
    "group": "점심·저녁",
-   "meal": "12/28 점심",
+   "meal": "12/29 점심",
    "item": "Rice (쌀)",
    "per_serving": "생쌀 약 ½ cup",
    "quantity": "약 11 lb",
@@ -392,13 +410,13 @@ window.SEED_DATA = {
    "owner": "한혜림/허규성",
    "bought": "FALSE",
    "note": "Rice 합계 약 30 lb (덮밥 2끼 + 볶음밥)",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh14",
    "group": "점심·저녁",
-   "meal": "12/28 점심·저녁",
+   "meal": "12/28 저녁",
    "item": "Salad Kit (샐러드 키트) 또는 Spring Mix (샐러드 채소) + Dressing (드레싱)",
    "per_serving": "약 1.5 oz",
    "quantity": "끼니당 약 5 lb, 2끼 약 10 lb",
@@ -406,8 +424,8 @@ window.SEED_DATA = {
    "owner": "",
    "bought": "FALSE",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh15",
@@ -466,74 +484,46 @@ window.SEED_DATA = {
    "updated_at": "2026-12-21"
   },
   {
-   "id": "sh19",
-   "group": "점심·저녁",
-   "meal": "12/29 점심",
-   "item": "Hamburger Patties (햄버거 패티, 냉동)",
-   "per_serving": "1개",
-   "quantity": "약 48개",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
    "id": "sh20",
    "group": "점심·저녁",
-   "meal": "12/29 점심",
+   "meal": "12/30 점심",
    "item": "Hot Dogs (핫도그 소시지)",
    "per_serving": "1개",
    "quantity": "약 40개",
    "source": "",
    "owner": "",
    "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 4 (수요일 핫도그, 논의 중)가 확정되면 구매",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh21",
    "group": "점심·저녁",
-   "meal": "12/29 점심",
-   "item": "Hamburger Buns (햄버거 빵), Hot Dog Buns (핫도그 빵)",
+   "meal": "12/30 점심",
+   "item": "Hot Dog Buns (핫도그 빵)",
    "per_serving": "각 1개",
    "quantity": "각 약 48개",
    "source": "",
    "owner": "",
    "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
-   "id": "sh22",
-   "group": "점심·저녁",
-   "meal": "12/29 점심",
-   "item": "Chili (칠리, 캔)",
-   "per_serving": "약 6 oz",
-   "quantity": "약 300 oz (15 oz 캔 20개)",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 4 (수요일 핫도그, 논의 중)가 확정되면 구매",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh23",
    "group": "점심·저녁",
-   "meal": "12/29 점심",
-   "item": "Cheese Slices (슬라이스 치즈), Lettuce (양상추), Tomatoes (토마토), Onions (양파), Mustard (머스터드)",
+   "meal": "12/30 점심",
+   "item": "Mustard (머스터드)",
    "per_serving": "",
    "quantity": "Cheese 48장, 채소 적당량",
    "source": "",
    "owner": "",
    "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "핫도그용. 변경 4 (논의 중)가 확정되면 구매. Ketchup (케첩)은 Green Pasture에 있음",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh24",
@@ -545,65 +535,9 @@ window.SEED_DATA = {
    "source": "",
    "owner": "",
    "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
-   "id": "sh25",
-   "group": "점심·저녁",
-   "meal": "12/29 저녁",
-   "item": "Spam (스팸)",
-   "per_serving": "2조각",
-   "quantity": "약 100조각 → 12 oz 캔 약 13개 (8캔 팩 2개)",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
-   "id": "sh26",
-   "group": "점심·저녁",
-   "meal": "12/29 저녁",
-   "item": "Eggs (계란)",
-   "per_serving": "1개",
-   "quantity": "약 50개 (60개입 1판)",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
-   "id": "sh27",
-   "group": "점심·저녁",
-   "meal": "12/29 저녁",
-   "item": "Rice (쌀)",
-   "per_serving": "생쌀 약 ½ cup",
-   "quantity": "약 11 lb",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
-  },
-  {
-   "id": "sh28",
-   "group": "점심·저녁",
-   "meal": "12/29 저녁",
-   "item": "Egg Rolls (에그롤, 냉동)",
-   "per_serving": "2개",
-   "quantity": "약 100개",
-   "source": "",
-   "owner": "",
-   "bought": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "햄버거 메뉴가 빠져서 화요일 점심(소바바 치킨 덮밥)에 필요한지 확인",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "sh29",
@@ -629,9 +563,9 @@ window.SEED_DATA = {
    "source": "",
    "owner": "한혜림",
    "bought": "FALSE",
-   "note": "변경 1이 확정되면 구매",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "sh31",
@@ -643,9 +577,9 @@ window.SEED_DATA = {
    "source": "",
    "owner": "한혜림",
    "bought": "FALSE",
-   "note": "변경 1이 확정되면 구매",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "sh32",
@@ -657,9 +591,9 @@ window.SEED_DATA = {
    "source": "",
    "owner": "한혜림",
    "bought": "FALSE",
-   "note": "변경 1이 확정되면 구매",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "sh33",
@@ -892,12 +826,12 @@ window.SEED_DATA = {
    "item": "밥솥",
    "per_serving": "",
    "quantity": "1개 이상",
-   "source": "집",
+   "source": "교회",
    "owner": "한혜림/허규성",
    "bought": "FALSE",
    "note": "또는 문홍석 집사님. 50인분은 여러 번 지어야 함",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:33"
   },
   {
    "id": "sh50",
@@ -912,6 +846,90 @@ window.SEED_DATA = {
    "note": "현지에 있음",
    "updated_by": "Claude (초안)",
    "updated_at": "2026-12-21"
+  },
+  {
+   "id": "shmxxip1w5",
+   "group": "변경 1 (떡볶이)",
+   "meal": "12/28 점심",
+   "item": "Korean Radish (무)",
+   "per_serving": "",
+   "quantity": "약 3 lb",
+   "source": "",
+   "owner": "한혜림/허규성",
+   "bought": "FALSE",
+   "note": "어묵국용. 변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
+  },
+  {
+   "id": "shmxxip66e",
+   "group": "변경 1 (떡볶이)",
+   "meal": "12/28 점심",
+   "item": "Dried Anchovies & Kelp (멸치·다시마) 또는 Dashi Packs (다시팩)",
+   "per_serving": "",
+   "quantity": "1봉",
+   "source": "",
+   "owner": "한혜림/허규성",
+   "bought": "FALSE",
+   "note": "떡볶이·어묵국 육수용. 변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
+  },
+  {
+   "id": "shmxxip9zt",
+   "group": "변경 1 (떡볶이)",
+   "meal": "12/28 점심",
+   "item": "Soy Sauce for Soup (국간장)",
+   "per_serving": "",
+   "quantity": "1병",
+   "source": "",
+   "owner": "한혜림/허규성",
+   "bought": "FALSE",
+   "note": "어묵국 간 맞추기. 변경 1 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
+  },
+  {
+   "id": "shmxxipd98",
+   "group": "야식·간식",
+   "meal": "3일 밤",
+   "item": "Mentsuyu (쯔유)",
+   "per_serving": "",
+   "quantity": "1병",
+   "source": "",
+   "owner": "",
+   "bought": "FALSE",
+   "note": "우동 국물용. 냉동 우동에 스프가 들어 있으면 필요 없음",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
+  },
+  {
+   "id": "shmxxipgdd",
+   "group": "양념·음료·일회용품·조리도구",
+   "meal": "공통",
+   "item": "Sesame Oil (참기름)",
+   "per_serving": "",
+   "quantity": "1병",
+   "source": "",
+   "owner": "",
+   "bought": "FALSE",
+   "note": "볶음밥용. 교회에 있으면 가져가기",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
+  },
+  {
+   "id": "shmxxipm5d",
+   "group": "양념·음료·일회용품·조리도구",
+   "meal": "공통",
+   "item": "Vinegar (식초)",
+   "per_serving": "",
+   "quantity": "1병",
+   "source": "",
+   "owner": "",
+   "bought": "FALSE",
+   "note": "만두 초간장용. 교회에 있으면 가져가기",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
   }
  ],
  "logistics": [
@@ -920,9 +938,9 @@ window.SEED_DATA = {
    "category": "Logistics",
    "item": "운반",
    "detail": "장을 봐서 Bus에 싣고 간다.",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "12/27 2:30pm KPC 출발 → 4:40pm 도착 예정. 12/30 12:30pm 출발 (일정 탭 참고)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:15"
   },
   {
    "id": "lg02",
@@ -986,6 +1004,15 @@ window.SEED_DATA = {
    "note": "메모 판독 불확실",
    "updated_by": "Claude (초안)",
    "updated_at": "2026-12-21"
+  },
+  {
+   "id": "lg09",
+   "category": "기타",
+   "item": "목사님 방문 (12/29 화 오후)",
+   "detail": "박 목사님이 이 목사님과 함께 방문. Raising Cane's 치킨을 사 오실 예정 (작년에도 치킨을 사 오심).",
+   "note": "조수안 전도사님 (12/21). 화요일 저녁 양 조절에 참고",
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:16"
   }
  ],
  "todo": [
@@ -994,20 +1021,20 @@ window.SEED_DATA = {
    "task": "변경 1(떡볶이 점심, 점심 메뉴 하루씩 미루기) 확정. Hamburgers/Hot Dogs/Chili 처리 결정",
    "owner": "",
    "due": "",
-   "done": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "done": "TRUE",
+   "note": "12/22 확정. 화요일 점심은 소바바 치킨 덮밥, 햄버거/칠리는 뺌. 핫도그는 변경 4에서 논의",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:13"
   },
   {
    "id": "td02",
-   "task": "변경 2(주일·화요일 저녁 담당 교체) 확정. 주일 저녁과 화요일 저녁 메뉴 결정",
+   "task": "화요일 저녁(조다슬 집사님) 메뉴 확정",
    "owner": "",
    "due": "",
    "done": "FALSE",
-   "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "note": "주일 저녁은 돼지 불고기, 밥으로 확정 (12/22)",
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:15"
   },
   {
    "id": "td03",
@@ -1069,7 +1096,7 @@ window.SEED_DATA = {
   {
    "id": "rc02",
    "dish": "소바바 치킨 덮밥",
-   "meal": "12/28 점심 (변경 1이 확정되면 12/29 점심)",
+   "meal": "12/29 점심",
    "servings": "50인분",
    "time": "약 1시간 (오븐 여러 판)",
    "ingredients": "- Sobaba Chicken (소바바 치킨, 냉동): 약 16 lb\n- Sauce (소스): 봉지에 동봉된 소스 + 여분\n- Rice (쌀): 약 11 lb → 밥 50인분 (밥 짓기 레시피 참고)\n- Green Onions (파): 2–3단, 송송 썰기\n- Sesame Seeds (깨): 조금 (선택)\n- Salad (샐러드): 곁들이기",
@@ -1078,8 +1105,8 @@ window.SEED_DATA = {
    "source": "https://www.bibigousa.com/products/shop-sobaba-crunchy-glazed-chicken",
    "owner": "한혜림/허규성",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "rc03",
@@ -1114,7 +1141,7 @@ window.SEED_DATA = {
   {
    "id": "rc05",
    "dish": "Hamburgers & Hot Dogs (햄버거·핫도그) + Chili (칠리)",
-   "meal": "12/29 점심",
+   "meal": "메뉴에서 빠짐 (변경 1 확정). 핫도그 부분은 변경 4가 확정되면 참고",
    "servings": "50인분",
    "time": "약 1시간",
    "ingredients": "- Hamburger Patties (햄버거 패티, 냉동): 약 48개\n- Hot Dogs (핫도그 소시지): 약 40개\n- Hamburger Buns (햄버거 빵), Hot Dog Buns (핫도그 빵): 각 약 48개\n- Chili (칠리, 캔): 15 oz 캔 약 20개\n- Cheese Slices (슬라이스 치즈): 48장\n- Lettuce (양상추), Tomatoes (토마토), Onions (양파): 썰어서 토핑용\n- Ketchup (케첩), Mustard (머스터드)\n- Salt (소금), Pepper (후추)",
@@ -1123,8 +1150,8 @@ window.SEED_DATA = {
    "source": "https://bakeitwithlove.com/frozen-hamburgers-in-the-oven\nhttps://hamiltonbeach.com/slow-cooker-hot-dogs-for-a-crowd",
    "owner": "",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "rc06",
@@ -1164,12 +1191,12 @@ window.SEED_DATA = {
    "time": "약 40분",
    "ingredients": "- Cooked Rice (밥): 생쌀 약 5 lb 분량 (남은 밥이면 더 좋음)\n- Eggs (계란): 약 18개\n- Frozen Mixed Vegetables (냉동 야채): 약 4 lb\n- Spam (스팸) 또는 Kimchi (김치): 선택\n- Soy Sauce (간장): 약 ½ cup\n- Cooking Oil (식용유), Sesame Oil (참기름)\n- Green Onions (파): 1–2단",
    "steps": "1. 밥은 식혀 둔다. 갓 지은 밥이면 넓게 펼쳐 김을 뺀다.\n2. 가장 큰 팬이나 웍을 달군다. 양이 많으니 4번 정도 나누어 볶는다.\n3. 기름을 두르고 계란을 스크램블해 덜어 둔다.\n4. 같은 팬에 냉동 야채(와 스팸·김치)를 볶는다.\n5. 밥을 넣고 간장으로 간하며 볶는다. 계란을 다시 넣고 섞는다.\n6. 불을 끄고 참기름과 파를 넣어 마무리한다.",
-   "tips": "- 저녁 덮밥 때 밥을 넉넉히 지어 남겨 두면 편하다.\n- 김치를 넣으면 김치볶음밥이 된다 (Maangchi 레시피 참고).\n- 참기름은 장보기 목록에 없으니 필요하면 추가한다.",
+   "tips": "- 저녁 덮밥 때 밥을 넉넉히 지어 남겨 두면 편하다.\n- 김치를 넣으면 김치볶음밥이 된다 (Maangchi 레시피 참고).\n- 참기름은 장보기 목록에 추가됨 (교회에 있으면 가져가기).",
    "source": "https://www.maangchi.com/recipe/kimchi-bokkeumbap",
    "owner": "",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
   },
   {
    "id": "rc09",
@@ -1179,12 +1206,12 @@ window.SEED_DATA = {
    "time": "약 20분",
    "ingredients": "- Frozen Udon (냉동 우동면): 25인분\n- Mentsuyu (쯔유) 또는 우동 국물 스프: 병 설명대로 물에 희석\n- Water (물): 1인 약 1½ cup → 약 2½ gal\n- Fish Cakes (어묵): 조금 (선택)\n- Green Onions (파): 1–2단\n- Tempura Flakes (튀김 부스러기): 선택",
    "steps": "1. 큰 냄비에 물을 끓이고 쯔유를 넣어 국물 간을 맞춘다. (어묵을 넣을 경우 이때 넣는다.)\n2. 냉동 우동면은 따로 끓는 물에 약 1분 데워 풀어지면 건진다.\n3. 그릇에 면을 담고 뜨거운 국물을 붓는다.\n4. 파와 (선택) 튀김 부스러기를 올린다.",
-   "tips": "- 냉동 면은 금방 익으니 먹기 직전에 데운다.\n- 쯔유는 장보기 목록에 없으니 추가가 필요하다. 냉동 우동에 스프가 들어 있으면 그것을 쓴다.",
+   "tips": "- 냉동 면은 금방 익으니 먹기 직전에 데운다.\n- 쯔유는 장보기 목록에 추가됨. 냉동 우동에 스프가 들어 있으면 그것을 쓴다.",
    "source": "https://www.justonecookbook.com/10-minute-meal-udon-noodle-soup",
    "owner": "",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
   },
   {
    "id": "rc10",
@@ -1194,17 +1221,17 @@ window.SEED_DATA = {
    "time": "약 30분",
    "ingredients": "- Frozen Dumplings (냉동 만두): 약 100개\n- Cooking Oil (식용유)\n- 초간장: Soy Sauce (간장) 1 : Vinegar (식초) 1, Gochugaru (고춧가루) 조금",
    "steps": "1. 굽기: 팬에 기름을 두르고 냉동 만두를 간격을 두고 놓는다. 중강불에서 약 8분, 2–3분마다 뒤집으며 노릇하게 굽는다.\n2. 찌기: 찜기 물이 끓으면 냉동 만두를 넣고 약 8분 찐다.\n3. 초간장을 곁들여 낸다.",
-   "tips": "- 양이 많으면 찌는 것이 빠르다.\n- 제품마다 조리 시간이 다르니 봉지 설명을 확인한다.\n- 식초는 장보기 목록에 없으니 필요하면 추가한다.",
+   "tips": "- 양이 많으면 찌는 것이 빠르다.\n- 제품마다 조리 시간이 다르니 봉지 설명을 확인한다.\n- 식초는 장보기 목록에 추가됨 (교회에 있으면 가져가기).",
    "source": "https://www.bibigousa.com/products/mandu-pork-vegetable",
    "owner": "",
    "note": "",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 10:57"
   },
   {
    "id": "rc11",
    "dish": "떡볶이",
-   "meal": "12/28 점심 (변경 1이 확정되면)",
+   "meal": "12/28 점심",
    "servings": "50인분",
    "time": "약 1시간 (3–4번 나누어)",
    "ingredients": "Maangchi 레시피(떡 1 lb 기준)를 늘린 양. 한 번에 떡 4 lb씩 4번 끓이는 기준:\n- Rice Cakes (떡볶이 떡): 약 16 lb\n- Fish Cakes (어묵): 약 2½ lb\n- 멸치·다시마 육수 또는 Water (물): 한 번에 약 16 cup (총 약 4 gal)\n- Gochujang (고추장): 한 번에 약 1⅓ cup (총 약 5 cup)\n- Gochugaru (고춧가루): 한 번에 약 ¼ cup\n- Sugar (설탕): 한 번에 약 ¼ cup\n- Green Onions (대파): 한 번에 약 1단\n- Boiled Eggs (삶은 계란): 선택",
@@ -1213,23 +1240,23 @@ window.SEED_DATA = {
    "source": "https://www.maangchi.com/recipe/tteokbokki",
    "owner": "한혜림/허규성",
    "note": "변경 1이 확정되면 사용",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   },
   {
    "id": "rc12",
    "dish": "어묵국",
-   "meal": "12/28 점심 (변경 1이 확정되면)",
+   "meal": "12/28 점심",
    "servings": "50인분 (1인 약 1 cup)",
    "time": "약 40분",
    "ingredients": "- Fish Cakes (어묵): 약 4 lb\n- Korean Radish (무): 약 3 lb\n- 육수: 멸치·다시마 또는 다시팩 + Water (물) 약 3 gal\n- Soy Sauce for Soup (국간장): 간 맞추기\n- Garlic (다진 마늘): 약 3 Tbsp\n- Green Onions (파): 2단\n- Salt (소금), Pepper (후추)",
    "steps": "1. 큰 냄비에 물과 멸치·다시마(또는 다시팩)를 넣고 20분 끓여 건져 낸다.\n2. 무를 납작하게 썰어 넣고 투명해질 때까지 10분 정도 끓인다.\n3. 어묵을 먹기 좋게 썰어 넣고 5분 더 끓인다.\n4. 국간장, 소금, 마늘로 간하고 파와 후추를 넣는다.",
-   "tips": "- 떡볶이와 같이 내니 간을 조금 싱겁게 한다.\n- 무, 멸치·다시마(다시팩), 국간장은 장보기 목록에 없으니 추가가 필요하다.",
+   "tips": "- 떡볶이와 같이 내니 간을 조금 싱겁게 한다.\n- 무, 멸치·다시마(다시팩), 국간장은 장보기 목록에 추가됨 (변경 1 항목).",
    "source": "https://www.maangchi.com/recipe/eomukguk\nhttps://www.koreanbapsang.com/eomuk-guk-fish-cake-soup",
    "owner": "한혜림/허규성",
    "note": "변경 1이 확정되면 사용",
-   "updated_by": "Claude (초안)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융 (Claude)",
+   "updated_at": "2026-12-24 15:14"
   }
  ],
  "sleeping": [
@@ -1241,30 +1268,30 @@ window.SEED_DATA = {
    "role": "Boys 방 담당",
    "status": "논의 중",
    "note": "문홍석 집사님은 시차 때문에 일단 제외",
-   "updated_by": "전융 (Claude)",
-   "updated_at": "2026-12-21"
+   "updated_by": "전융/문홍석",
+   "updated_at": "2026-12-21 11:27"
   },
   {
    "id": "sl02",
    "night": "12/28 (월) 밤",
    "room": "Boys",
-   "people": "전융 집사님, Jacob",
+   "people": "전융 집사님, Brian",
    "role": "Boys 방 담당",
-   "status": "논의 중",
-   "note": "문홍석 집사님은 시차 때문에 일단 제외",
-   "updated_by": "전융 (Claude)",
-   "updated_at": "2026-12-21"
+   "status": "확정",
+   "note": "",
+   "updated_by": "조수안",
+   "updated_at": "2026-12-22 13:03"
   },
   {
    "id": "sl03",
    "night": "12/29 (화) 밤",
    "room": "Boys",
-   "people": "조다슬 집사님, Brian",
+   "people": "조다슬 집사님",
    "role": "Boys 방 담당",
    "status": "논의 중",
    "note": "문홍석 집사님은 시차 때문에 일단 제외",
-   "updated_by": "전융 (Claude)",
-   "updated_at": "2026-12-21"
+   "updated_by": "조수안",
+   "updated_at": "2026-12-22 13:03"
   }
  ],
  "schedule": [
@@ -1799,4 +1826,4 @@ window.SEED_DATA = {
    "updated_at": "2026-12-24"
   }
  ]
-}
+};

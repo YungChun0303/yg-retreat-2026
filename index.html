@@ -267,7 +267,8 @@ details.recipe a { color: var(--info); }
     if (!r.updated_by && !r.updated_at) return "";
     return '<div class="stamp">' + esc(r.updated_by) + " · " + esc(r.updated_at) + "</div>";
   }
-  function noteHtml(r) { return r.note ? '<div class="note">' + esc(r.note) + "</div>" : ""; }
+  // Notes stay out of the cards to keep them short; they are shown and edited in the 수정 form.
+  function noteHtml() { return ""; }
   function editBtn(sheet, id) {
     return '<button type="button" class="ghost" data-edit="' + sheet + '" data-id="' + esc(id) + '" aria-label="수정">수정</button>';
   }

@@ -170,7 +170,7 @@ details.recipe a { color: var(--info); }
 <div class="wrap">
   <header>
     <h1>2026 유스 겨울 수련회 매뉴얼</h1>
-    <div class="sub">12/27(주일) – 12/30(수) · Green Pasture · 44명 · 끼니당 50인분</div>
+    <div class="sub">12/27(주일) – 12/30(수) · Green Pasture · 43명 · 끼니당 50인분</div>
     <div class="toolbar">
       <span id="sync" class="chip">불러오는 중…</span>
       <button id="refresh" type="button">새로고침</button>
@@ -245,7 +245,7 @@ details.recipe a { color: var(--info); }
   };
   var SHEET_NAMES = { overview: "개요", menu: "식단", changes: "변경 제안", shopping: "장보기 품목", logistics: "준비물·Logistics", todo: "To-do", recipes: "레시피", sleeping: "숙소", schedule: "일정" };
 
-  var state = { data: null, live: false, tab: "overview", filters: { owner: "", status: "", q: "" } };
+  var state = { data: null, live: false, tab: "overview", filters: { owner: "", source: "", status: "", q: "" } };
 
   // ---------- storage (per-viewer conveniences only) ----------
   function lsGet(k) { try { return localStorage.getItem("ygm." + k); } catch (e) { return null; } }
@@ -501,6 +501,8 @@ details.recipe a { color: var(--info); }
     var unassigned = all.filter(function (r) { return !r.owner; }).length;
     var owners = OWNERS.slice();
     all.forEach(function (r) { if (r.owner && owners.indexOf(r.owner) < 0) owners.push(r.owner); });
+    var sources = SOURCES.slice();
+    all.forEach(function (r) { if (r.source && sources.indexOf(r.source) < 0) sources.push(r.source); });
 
     var html = "<h2>장보기·Sign-up<span class=\"spacer\"></span>" + addBtn("shopping") + "</h2>";
     html += '<div class="card" style="margin-bottom:12px"><div class="meta">구매/준비 완료 <b>' + done + "</b> / " + all.length +
@@ -509,12 +511,16 @@ details.recipe a { color: var(--info); }
     html += '<div class="filters">' +
       '<select id="f-owner"><option value="">담당: 전체</option><option value="__none"' + (f.owner === "__none" ? " selected" : "") + ">담당 없음</option>" +
       owners.map(function (o) { return '<option value="' + esc(o) + '"' + (f.owner === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" +
+      '<select id="f-source"><option value="">조달 장소: 전체</option><option value="__none"' + (f.source === "__none" ? " selected" : "") + ">조달 장소 없음</option>" +
+      sources.map(function (o) { return '<option value="' + esc(o) + '"' + (f.source === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" +
       '<select id="f-status"><option value="">상태: 전체</option><option value="todo"' + (f.status === "todo" ? " selected" : "") + '>미완료</option><option value="done"' + (f.status === "done" ? " selected" : "") + ">완료</option></select>" +
       '<input id="f-q" type="text" placeholder="품목 검색" value="' + esc(f.q) + '"></div>';
 
     var rows = all.filter(function (r) {
       if (f.owner === "__none" && r.owner) return false;
       if (f.owner && f.owner !== "__none" && r.owner !== f.owner) return false;
+      if (f.source === "__none" && r.source) return false;
+      if (f.source && f.source !== "__none" && r.source !== f.source) return false;
       if (f.status === "todo" && truthy(r.bought)) return false;
       if (f.status === "done" && !truthy(r.bought)) return false;
       if (f.q && (r.item + " " + r.meal + " " + r.note).toLowerCase().indexOf(f.q.toLowerCase()) < 0) return false;
@@ -692,8 +698,8 @@ details.recipe a { color: var(--info); }
       if (v === "__other") {
         ask(el.dataset.inline === "owner" ? "담당" : "조달 장소", "직접 입력해 주세요.", "", false).then(function (x) { if (x) go(x); else render(); });
       } else go(v);
-    } else if (el.id === "f-owner" || el.id === "f-status") {
-      state.filters[el.id === "f-owner" ? "owner" : "status"] = el.value; lsSet("filters", JSON.stringify(state.filters)); renderShopping();
+    } else if (el.id === "f-owner" || el.id === "f-source" || el.id === "f-status") {
+      state.filters[el.id.slice(2)] = el.value; lsSet("filters", JSON.stringify(state.filters)); renderShopping();
     }
   });
   document.addEventListener("input", function (e) {

@@ -3,5 +3,5 @@
 window.MANUAL_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbxDFAzz8MAQM_DAbON1R98CXKil92gp21NMK96Jc6Kask_zBeeusdcfN25e4HnJgLv3Kw/exec",
   OWNERS: ["전융/문홍석", "한혜림/허규성", "조다슬", "조수안"],
-  SOURCES: ["Sam's Club", "Costco", "한인마트", "교회", "Green Pasture", "집"]
+  SOURCES: ["Sam's Club", "Costco", "한인마트/Pan Asia", "교회", "Green Pasture", "집"]
 };

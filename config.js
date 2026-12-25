@@ -3,7 +3,7 @@
 window.MANUAL_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbxDFAzz8MAQM_DAbON1R98CXKil92gp21NMK96Jc6Kask_zBeeusdcfN25e4HnJgLv3Kw/exec",
   OWNERS: ["전융", "한혜림/허규성", "조다슬", "조수안"],
-  SOURCES: ["Sam's Club", "Costco", "한인마트/Pan Asia", "교회", "Green Pasture", "집"],
+  SOURCES: ["Sam's Club", "Costco", "한인마트/Pan Asia", "Aldi/Trader Joe's", "교회", "Green Pasture", "집"],
   // 조달 장소를 고르면 담당이 자동으로 정해진다.
   SOURCE_OWNERS: { "Sam's Club": "전융", "교회": "전융", "Costco": "한혜림/허규성", "한인마트/Pan Asia": "한혜림/허규성" }
 };

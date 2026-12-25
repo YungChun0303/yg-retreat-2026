@@ -134,6 +134,10 @@ dialog {
   background: var(--surface); color: var(--text);
 }
 dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog:not([open]) { display: none; }
+/* Browsers without showModal (older phones, some in-app browsers) get a plain fixed overlay. */
+dialog.fallback { display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;
+  max-height: calc(100vh - 24px); overflow: auto; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
 dialog form { padding: 16px; display: grid; gap: 12px; }
 dialog h2 { margin: 0; }
 dialog label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -208,8 +212,8 @@ details.recipe a { color: var(--info); }
 <datalist id="dl-owners"></datalist>
 <datalist id="dl-sources"></datalist>
 
-<script src="config.js"></script>
-<script src="data/seed.js"></script>
+<script src="config.js?v=20261225"></script>
+<script src="data/seed.js?v=20261225"></script>
 <script>
 (function () {
   "use strict";
@@ -260,6 +264,7 @@ details.recipe a { color: var(--info); }
     });
   }
   function truthy(v) { return v === true || String(v).toUpperCase() === "TRUE"; }
+  window.addEventListener("error", function (e) { try { toast("오류가 생겼습니다: " + (e.message || "알 수 없음") + " — 새로고침해 주세요."); } catch (err) {} });
   function toast(msg) {
     var t = $("#toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
@@ -387,15 +392,32 @@ details.recipe a { color: var(--info); }
   }
 
   // ---------- dialogs ----------
+  // Works with or without native <dialog> support. Only the primary button submits, so Enter means save.
+  function showDialog(dlg, done) {
+    var f = dlg.querySelector("form"), finished = false;
+    var finish = function (act) {
+      if (finished) return; finished = true;
+      if (dlg.open && typeof dlg.close === "function") dlg.close();
+      dlg.removeAttribute("open"); dlg.classList.remove("fallback");
+      done(act);
+    };
+    f.onclick = function (e) { var b = e.target.closest("button[data-act]"); if (b) { e.preventDefault(); finish(b.dataset.act); } };
+    f.onsubmit = function (e) { e.preventDefault(); finish("submit"); };
+    dlg.oncancel = function (e) { e.preventDefault(); finish("cancel"); };
+    dlg.onclose = function () { finish("cancel"); };
+    if (typeof dlg.showModal === "function") { try { dlg.showModal(); return; } catch (err) {} }
+    dlg.setAttribute("open", ""); dlg.classList.add("fallback");
+  }
+
   function ask(title, text, value, secret, options) {
     var dlg = $("#asker"), f = $("#asker-form");
     f.innerHTML = "<h2>" + esc(title) + "</h2><div class=\"meta\">" + esc(text) + "</div>" +
       '<input name="v" type="' + (secret ? "password" : "text") + '" value="' + esc(value || "") + '"' +
       (options ? ' list="dl-owners"' : "") + ' autocomplete="off" required>' +
-      '<div class="actions"><button value="cancel" formnovalidate>취소</button><button value="ok" class="primary">확인</button></div>';
+      '<div class="actions"><button type="button" data-act="cancel">취소</button><button type="submit" class="primary">확인</button></div>';
     return new Promise(function (resolve) {
-      dlg.onclose = function () { resolve(dlg.returnValue === "ok" ? f.v.value.trim() : null); };
-      dlg.returnValue = ""; dlg.showModal(); f.v.focus();
+      showDialog(dlg, function (act) { resolve(act === "submit" ? f.v.value.trim() : null); });
+      f.v.focus();
     });
   }
 
@@ -419,12 +441,11 @@ details.recipe a { color: var(--info); }
       }
     });
     if (!isNew && (row.updated_by || row.updated_at)) html += '<div class="stamp">마지막 수정: ' + esc(row.updated_by) + " · " + esc(row.updated_at) + "</div>";
-    html += '<div class="actions">' + (isNew ? "" : '<button value="delete" class="danger left" formnovalidate>삭제</button>') +
-      '<button value="cancel" formnovalidate>취소</button><button value="save" class="primary">저장</button></div>';
+    html += '<div class="actions">' + (isNew ? "" : '<button type="button" data-act="delete" class="danger left">삭제</button>') +
+      '<button type="button" data-act="cancel">취소</button><button type="submit" class="primary">저장</button></div>';
     f.innerHTML = html;
-    dlg.onclose = function () {
-      var act = dlg.returnValue;
-      if (act === "save") {
+    showDialog(dlg, function (act) {
+      if (act === "submit") {
         var out = { id: row.id || "" };
         FIELDS[sheet].forEach(function (fd) {
           var el = f.elements[fd[0]];
@@ -436,9 +457,7 @@ details.recipe a { color: var(--info); }
       } else if (act === "delete") {
         if (confirm("이 항목을 삭제할까요?")) remove(sheet, row.id);
       }
-    };
-    dlg.returnValue = "";
-    dlg.showModal();
+    });
   }
 
   // ---------- renderers ----------
